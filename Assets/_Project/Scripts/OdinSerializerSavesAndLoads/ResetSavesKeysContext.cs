@@ -7,7 +7,7 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
     {
         private void Awake()
         {
-            Debug.LogError("Important! before launch the game, delete all keys for checkpoints everything!\nAnd also in folder saves the game in the directory, you need to delete <<Autosave.log>> files!");
+            Debug.Log("Important! before launch the game, delete all keys for checkpoints everything!\nAnd also in folder saves the game in the directory, you need to delete <<Autosave.log>> files!");
         }
 
         [ContextMenu("Reset Saves Keys (Польз.)")]

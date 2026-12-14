@@ -28,7 +28,7 @@ namespace _Project.Scripts.CheckpointsScripts
                 { 2, "Checkpoint (SitInTheCar)" },
                 { 3, "Checkpoint (FindedSuitableLocation)" }
             };*/
-            Debug.LogError("checks number and name checkpoint before launch the game!");
+            Debug.Log("checks number and name checkpoint before launch the game!");
 
             // this code worked after load control point
             if (PlayerPrefs.HasKey(CheckpointController.CheckpointEnabledKey) && 

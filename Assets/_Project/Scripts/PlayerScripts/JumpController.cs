@@ -14,11 +14,9 @@ namespace _Project.Scripts.PlayerScripts
         [SerializeField] DrivingPlayer drivingPlayer;
         
         [SerializeField] Animator animator;
-        [SerializeField] float jumpForce = 2f;
+        [SerializeField] float jumpForce = 6f;
 
         int _isJumping = 0; // 1 - run without jump, 2 - run with jump
-
-        public int countPressSpace = 0;
 
         private void Update()
         {
@@ -31,38 +29,30 @@ namespace _Project.Scripts.PlayerScripts
 
         public void CheckJumping()
         {
-            CheckGravity();
 
-            if (IsGrounded == true && staminaSliderController.sliderStamina.value > 50)
+            if (Input.GetKeyDown(KeyCode.Space) && IsGrounded)
             {
-                if (Input.GetKeyDown(KeyCode.Space))
-                {
-                    switch (countPressSpace) 
-                    {
-                        case 0:
-                            countPressSpace = 1;
-                            _isJumping = 1; // 1 - run without jump
-                            animator.SetBool("isJumping", true);
+                _isJumping = 1; // 1 - run without jump
+                animator.SetBool("isJumping", true);
 
-                            audioManager.PlayAudioForGrassStartJump();
+                audioManager.PlayAudioForGrassStartJump();
 
-                            Jump();
-                            break;
+                Jump();
 
-                        case 1:
-                            countPressSpace = 2; // fix two-jump, when player quickly press to space key
-                            break;
-                    }
-
-                }
             }
+
+            CheckGravity();
         }
 
         public void Jump()
         {
             try 
-            { 
-                Velocity.y += Mathf.Sqrt(jumpForce * -2f * Gravity);
+            {
+                Velocity.y = jumpForce;
+
+                Velocity.y -= Gravity * Time.deltaTime;
+
+                characterController.Move(Velocity * Time.deltaTime);
 
                 staminaSliderController.DecreasedStaminaFromJump();
                 StopAnimateJumping().Forget();
@@ -79,12 +69,16 @@ namespace _Project.Scripts.PlayerScripts
             { 
                 await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy());
 
-                if (_isJumping == 1)
+                if (_isJumping == 1) 
+                {
                     animator.SetBool("isJumping", false);
 
-                audioManager.PlayAudioForGrassEndJump();
+                    await UniTask.Delay(500, cancellationToken: this.GetCancellationTokenOnDestroy());
+                    audioManager.PlayAudioForGrassEndJump();
+                }
 
-                countPressSpace = 0;
+
+
             }
             catch (Exception ex)
             {

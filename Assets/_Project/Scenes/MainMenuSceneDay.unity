@@ -554,50 +554,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &266844692
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 266844694}
-  - component: {fileID: 266844695}
-  m_Layer: 0
-  m_Name: SaveData
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &266844694
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 266844692}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.82209, y: 0.02284, z: 9.89549}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &266844695
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 266844692}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b22e3de95ff01474bb2da533f4e6e000, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Scripts.OdinSerializerSavesAndLoads.OdinSerializerControllerSaveAndLoad
 --- !u!1001 &300870897
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5038,7 +4994,6 @@ GameObject:
   m_Component:
   - component: {fileID: 6187908066216414141}
   - component: {fileID: 5580822840802772119}
-  - component: {fileID: 6187908066216414142}
   m_Layer: 0
   m_Name: --MAIN_MENU--
   m_TagString: Untagged
@@ -5907,65 +5862,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1542402797531676806}
     m_Modifications:
-    - target: {fileID: 937621776692073680, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 937621776692073680, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2484865448067179298, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2484865448067179298, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2484865448067179298, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 6187908066216414142}
-    - target: {fileID: 2484865448067179298, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 2484865448067179298, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: DisplayMenuClick
-      objectReference: {fileID: 0}
-    - target: {fileID: 2484865448067179298, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: MenuSettingsInGameMenu, Assembly-CSharp
-      objectReference: {fileID: 0}
-    - target: {fileID: 2484865448067179298, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2628828657873679723, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
       propertyPath: m_Name
       value: PanelSettings
       objectReference: {fileID: 0}
-    - target: {fileID: 2628828657873679723, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 2664693230306963913, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 6187908066216414142}
-    - target: {fileID: 2664693230306963913, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: GraphicsMenuClick
       objectReference: {fileID: 0}
     - target: {fileID: 3027811502321981355, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 6187908066216414142}
-    - target: {fileID: 3027811502321981355, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: AudioMenuClick
       objectReference: {fileID: 0}
     - target: {fileID: 5323153959192051807, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
       propertyPath: m_Pivot.x
@@ -6047,37 +5958,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 5421033239457063487, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5421033239457063487, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5421033239457063487, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5440395039416398167, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_AnchorMax.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5440395039416398167, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5440395039416398167, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_AnchorMin.x
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7484258338421392938, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 6187908066216414142}
-    - target: {fileID: 7484258338421392938, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: KeybindsMenuClick
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7823,22 +7706,6 @@ Transform:
   - {fileID: 3285579449558962708}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -26.345, z: 0}
---- !u!114 &6187908066216414142
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1748056317491336250}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8513c4dd6c9805a46a07b77d984853f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MenuSettingsInGameMenu
-  panelDisplayMenu: {fileID: 659439902}
-  panelGraphicsMenu: {fileID: 1022125960}
-  panelAudioMenu: {fileID: 1730932894}
-  panelKeybindsMenu: {fileID: 340757124}
 --- !u!224 &6354575868156618939
 RectTransform:
   m_ObjectHideFlags: 0
@@ -9522,6 +9389,5 @@ SceneRoots:
   - {fileID: 47972092}
   - {fileID: 234132992}
   - {fileID: 2105442711}
-  - {fileID: 266844694}
   - {fileID: 1103620981}
   - {fileID: 373997313}
