@@ -97,7 +97,7 @@ namespace _Project.Scripts.GameMenuScripts
 
         public void LoadGameControlPoint()
         {
-            SceneManager.LoadScene("GameScene");
+            SceneManager.LoadSceneAsync("GameScene");
             Time.timeScale = 1; // при нажатии на кнопку загрузки последней контрольной точки игрок застревал из-за Time.timeScale = 0;
         }
 
@@ -109,7 +109,7 @@ namespace _Project.Scripts.GameMenuScripts
 
         public void ExitGame()
         {
-            SceneManager.LoadScene("MainMenuSceneDay");
+            SceneManager.LoadSceneAsync("MainMenuSceneDay");
             Time.timeScale = 1;
         }
     }

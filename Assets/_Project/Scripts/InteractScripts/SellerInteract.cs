@@ -18,7 +18,7 @@ namespace _Project.Scripts.InteractScripts
         
         [SerializeField] TMP_Text tmpTextTalkWithSaler;
 
-        //[SerializeField] DisableAndEnableMovementAndCursorController disableAndEnableMovementAndCursorController;
+        [SerializeField] DisableAndEnableMovementAndCursorController disableAndEnableMovementAndCursorController;
 
         public int countStartDialogue = 0;
 
@@ -30,10 +30,13 @@ namespace _Project.Scripts.InteractScripts
         public void Interact()
         {
             // Dialogue system
-            dialogue.StartDialogue();
+            //dialogue.StartDialogue();
 
-            //ConversationManager.Instance.StartConversation(npcConversation);
-            //disableAndEnableMovementAndCursorController.DisableMovementAndShowCursor();
+            ConversationManager.Instance.StartConversation(npcConversation);
+
+            disableAndEnableMovementAndCursorController.isDialogueWithSalerActive = true;
+
+            ChangeLayerInteractionToDefault();
 
             Debug.Log("Interact with seller");
         }
@@ -44,11 +47,11 @@ namespace _Project.Scripts.InteractScripts
             //return tmpTextTalkWithSaler.text;
         }
 
-        /*public void ChangeLayerInteractionToDefault() 
+        void ChangeLayerInteractionToDefault() 
         {
             if (this.gameObject.layer == LayerMask.NameToLayer("Interaction"))
                 this.gameObject.layer = LayerMask.NameToLayer("Default");
-        }*/
+        }
     }
 }
 

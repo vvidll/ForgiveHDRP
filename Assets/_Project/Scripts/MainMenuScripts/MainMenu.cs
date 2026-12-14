@@ -117,7 +117,7 @@ namespace _Project.Scripts.MainMenuScripts
 
         public void LoadGameControlPoint()
         {
-            SceneManager.LoadScene("GameScene");
+            SceneManager.LoadSceneAsync("GameScene");
         }
 
         public void Settings() 

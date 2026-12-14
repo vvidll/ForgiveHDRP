@@ -8300,13 +8300,14 @@ GameObject:
   - component: {fileID: 5323153959192051807}
   - component: {fileID: 7571252124693568469}
   - component: {fileID: 4684267094036194781}
+  - component: {fileID: 8389525946313258635}
   m_Layer: 5
   m_Name: PanelSettings
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &5323153959192051807
 RectTransform:
   m_ObjectHideFlags: 0
@@ -8372,6 +8373,26 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8389525946313258635
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2628828657873679723}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8513c4dd6c9805a46a07b77d984853f5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuSettingsInGameMenu
+  panelDisplayMenu: {fileID: 8579707189360465343}
+  panelGraphicsMenu: {fileID: 7214278556449648954}
+  panelAudioMenu: {fileID: 2146523880035295765}
+  panelKeybindsMenu: {fileID: 7366067197566476007}
+  displayBtn: {fileID: 2484865448067179298}
+  graphicsBtn: {fileID: 2664693230306963913}
+  audioBtn: {fileID: 3027811502321981355}
+  contolsBtn: {fileID: 7484258338421392938}
 --- !u!1 &2677324693645089955
 GameObject:
   m_ObjectHideFlags: 0
@@ -19678,8 +19699,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2337709213599942581}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0.26864058}
-  m_AnchorMax: {x: 1, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -20443,7 +20464,7 @@ RectTransform:
   m_Father: {fileID: 4046617457052203547}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0.49989998, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -21212,8 +21233,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1199445911316520428}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.49989998, y: 0}
-  m_AnchorMax: {x: 0.49989998, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}

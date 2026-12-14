@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace _Project.Scripts.GameMenuScripts
 {
@@ -11,56 +12,76 @@ namespace _Project.Scripts.GameMenuScripts
         [SerializeField] GameObject panelAudioMenu;
         [SerializeField] GameObject panelKeybindsMenu;
 
-        public void DisplayMenuClick()
+        [SerializeField] Button displayBtn;
+        [SerializeField] Button graphicsBtn;
+        [SerializeField] Button audioBtn;
+        [SerializeField] Button contolsBtn;
+
+        private void Awake()
+        {
+            displayBtn.onClick.AddListener(() => { DisplayMenuClick(); });
+
+            graphicsBtn.onClick.AddListener(() => { GraphicsMenuClick(); });
+
+            audioBtn.onClick.AddListener(() => { AudioMenuClick(); });
+
+            contolsBtn.onClick.AddListener(() => { KeybindsMenuClick(); });
+        }
+
+#region MENU_BUTTONS_CLICK
+        void DisplayMenuClick()
         {
             panelDisplayMenu.SetActive(true);
             HideButtonsExceptDisplay();
         }
 
-        public void GraphicsMenuClick()
+        void GraphicsMenuClick()
         {
             panelGraphicsMenu.SetActive(true);
             HideButtonsExceptGraphics();
         }
 
-        public void AudioMenuClick()
+        void AudioMenuClick()
         {
             panelAudioMenu.SetActive(true);
             HideButtonsExceptAudio();
         }
 
-        public void KeybindsMenuClick()
+        void KeybindsMenuClick()
         {
             panelKeybindsMenu.SetActive(true);
             HideButtonsExceptKeybinds();
         }
+#endregion
 
-        public void HideButtonsExceptDisplay()
+#region HIDE_BUTTONS
+        void HideButtonsExceptDisplay()
         {
             panelGraphicsMenu.SetActive(false);
             panelAudioMenu.SetActive(false);
             panelKeybindsMenu.SetActive(false);
         }
 
-        public void HideButtonsExceptGraphics()
+        void HideButtonsExceptGraphics()
         {
             panelDisplayMenu.SetActive(false);
             panelAudioMenu.SetActive(false);
             panelKeybindsMenu.SetActive(false);
         }
 
-        public void HideButtonsExceptAudio()
+        void HideButtonsExceptAudio()
         {
             panelDisplayMenu.SetActive(false);
             panelGraphicsMenu.SetActive(false);
             panelKeybindsMenu.SetActive(false);
         }
 
-        public void HideButtonsExceptKeybinds()
+        void HideButtonsExceptKeybinds()
         {
             panelDisplayMenu.SetActive(false);
             panelGraphicsMenu.SetActive(false);
             panelAudioMenu.SetActive(false);
         }
+#endregion
     }
 }

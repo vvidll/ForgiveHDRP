@@ -21,7 +21,7 @@ public class ButtonsConfirmationsWindow : MonoBehaviour
         switch (currentTmpText.name)
         {
             case "Text (TMP) YES_NEW_GAME":
-                SceneManager.LoadScene("GameScene"); 
+                SceneManager.LoadSceneAsync("GameScene"); 
                 mainMenu.isPressEscInMainMenuForExitGame = false;
                 mainMenu.isPressEscForReturnInMainMenu = false;
 

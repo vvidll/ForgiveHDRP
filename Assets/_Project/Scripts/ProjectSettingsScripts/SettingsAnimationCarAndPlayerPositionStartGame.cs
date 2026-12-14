@@ -61,7 +61,7 @@ namespace _Project.Scripts.ProjectSettingsScripts
         private void Awake()
         {
             if (isSaveRotationAndPosition == 0)
-                Debug.LogError("SAVE THE DATA IN Script: --GAME_MANAGER-- In Hierarchy -> 'SettingsAnimationCarAndPlayerPositionStartGame' -> 'three points ON the script' -> 'SAVE Player position and Rotation'\n" +
+                Debug.Log("SAVE THE DATA IN Script: --GAME_MANAGER-- In Hierarchy -> 'SettingsAnimationCarAndPlayerPositionStartGame' -> 'three points ON the script' -> 'SAVE Player position and Rotation'\n" +
                     "also for initial launch the game, you need ON Initil Animation for Car and Player");
         }
 
