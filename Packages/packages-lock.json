@@ -1,21 +1,5 @@
 {
   "dependencies": {
-    "com.alexeyperov.unity-open-mcp-bridge": {
-      "version": "https://github.com/AlexeyPerov/unity-open-mcp.git?path=packages/bridge#bridge-v1.7.1",
-      "depth": 0,
-      "source": "git",
-      "dependencies": {
-        "com.alexeyperov.unity-open-mcp-verify": "1.7.1"
-      },
-      "hash": "4185d294d2ae57324879a9077aad10cfd4f501c8"
-    },
-    "com.alexeyperov.unity-open-mcp-verify": {
-      "version": "https://github.com/AlexeyPerov/unity-open-mcp.git?path=packages/verify#verify-v1.7.1",
-      "depth": 0,
-      "source": "git",
-      "dependencies": {},
-      "hash": "4185d294d2ae57324879a9077aad10cfd4f501c8"
-    },
     "com.autodesk.fbx": {
       "version": "5.1.3",
       "depth": 1,

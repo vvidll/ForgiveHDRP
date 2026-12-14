@@ -6952,6 +6952,7 @@ Transform:
   m_Children:
   - {fileID: 926131813}
   - {fileID: 344493903}
+  - {fileID: 1744082897}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &223652263
@@ -13984,7 +13985,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &435504603
 Transform:
   m_ObjectHideFlags: 0
@@ -14389,17 +14390,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2307102516413439170, guid: e8bcfba26594b174c93eed325a7ca34f, type: 3}
   m_PrefabInstance: {fileID: 447757564}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &450186195 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7484258338421392938, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-  m_PrefabInstance: {fileID: 2113431874405643904}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &450444130
 GameObject:
   m_ObjectHideFlags: 0
@@ -40361,7 +40351,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3900108755062758285, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3900108755196472087, guid: d9fa78e8c3c4f2b4b8f7f77ca8426cca, type: 3}
       propertyPath: m_Pivot.x
@@ -43159,17 +43149,6 @@ Light:
   m_LightUnit: 0
   m_LuxAtDistance: 1
   m_EnableSpotReflector: 1
---- !u!114 &1327783298 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3027811502321981355, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-  m_PrefabInstance: {fileID: 2113431874405643904}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1001 &1329354465
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -51498,7 +51477,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1543089952
 Transform:
   m_ObjectHideFlags: 0
@@ -52242,17 +52221,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1572934954 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2664693230306963913, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-  m_PrefabInstance: {fileID: 2113431874405643904}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &1573459988
 GameObject:
   m_ObjectHideFlags: 0
@@ -56212,7 +56180,6 @@ GameObject:
   - component: {fileID: 1731424813}
   - component: {fileID: 1731424812}
   - component: {fileID: 1731424811}
-  - component: {fileID: 1731424826}
   m_Layer: 0
   m_Name: ConversationEventInfo
   m_TagString: Untagged
@@ -56268,19 +56235,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NodeEventHolder
   Event:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 9073766142481002335}
-        m_TargetAssemblyTypeName: 
-        m_MethodName: 
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   NodeID: 16
   TMPFont: {fileID: 11400000, guid: be6e032afaae2574a88156e4f54f078b, type: 2}
   Icon: {fileID: 0}
@@ -56318,19 +56273,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NodeEventHolder
   Event:
     m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 9073766142481002335}
-        m_TargetAssemblyTypeName: DialogueEditorManager, Assembly-CSharp
-        m_MethodName: SelectOptionForPurchaseItems
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+      m_Calls: []
   NodeID: 14
   TMPFont: {fileID: 11400000, guid: be6e032afaae2574a88156e4f54f078b, type: 2}
   Icon: {fileID: 0}
@@ -56560,25 +56503,6 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   NodeID: 1
-  TMPFont: {fileID: 11400000, guid: be6e032afaae2574a88156e4f54f078b, type: 2}
-  Icon: {fileID: 0}
-  Audio: {fileID: 0}
---- !u!114 &1731424826
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1731424808}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 00abedce3cdbbba46bf2d86c9518c9f0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NodeEventHolder
-  Event:
-    m_PersistentCalls:
-      m_Calls: []
-  NodeID: 17
   TMPFont: {fileID: 11400000, guid: be6e032afaae2574a88156e4f54f078b, type: 2}
   Icon: {fileID: 0}
   Audio: {fileID: 0}
@@ -57123,14 +57047,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1744082896}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -6, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1704101067}
   - {fileID: 639785739}
-  m_Father: {fileID: 1815832933}
+  m_Father: {fileID: 223652262}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1750717700
 PrefabInstance:
@@ -57830,17 +57754,6 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 3504064789864757142, guid: ba4440b4391f2964a8d1ae946a9f99fb, type: 3}
   m_PrefabInstance: {fileID: 4371720564751688122}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1769976787 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2484865448067179298, guid: 8dab4ac683c93504ea4fb2f41c6ed687, type: 3}
-  m_PrefabInstance: {fileID: 2113431874405643904}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1001 &1774771845
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -59079,7 +58992,6 @@ Transform:
   - {fileID: 1538109258}
   - {fileID: 2083315376}
   - {fileID: 278922707}
-  - {fileID: 1744082897}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &1818721560
@@ -94381,13 +94293,13 @@ MonoBehaviour:
   groundMask:
     serializedVersion: 2
     m_Bits: 8
-  groundDistance: 0.2
+  groundDistance: 0.4
   IsGrounded: 0
   staminaSliderController: {fileID: 256439156}
   audioManager: {fileID: 1046053548}
   drivingPlayer: {fileID: 4682043514986208510}
   animator: {fileID: 7773429042420119384}
-  jumpForce: 6
+  jumpForce: 2
 --- !u!4 &2563496968266237916
 Transform:
   m_ObjectHideFlags: 0
@@ -105506,7 +105418,6 @@ GameObject:
   - component: {fileID: 641581672497925792}
   - component: {fileID: 7773429042420119384}
   - component: {fileID: 8513904251422565104}
-  - component: {fileID: 9073766142481002335}
   - component: {fileID: 2878957340926876580}
   - component: {fileID: 9073766142481002327}
   - component: {fileID: 5971955446751597394}
@@ -173503,10 +173414,10 @@ MonoBehaviour:
   panelGraphicsMenu: {fileID: 2933613404298945595}
   panelAudioMenu: {fileID: 1914395819902081091}
   panelKeybindsMenu: {fileID: 4951841838181125720}
-  displayBtn: {fileID: 1769976787}
-  graphicsBtn: {fileID: 1572934954}
-  audioBtn: {fileID: 1327783298}
-  contolsBtn: {fileID: 450186195}
+  displayBtn: {fileID: 0}
+  graphicsBtn: {fileID: 0}
+  audioBtn: {fileID: 0}
+  contolsBtn: {fileID: 0}
 --- !u!23 &8949789748838466035
 MeshRenderer:
   m_ObjectHideFlags: 0
@@ -175385,8 +175296,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 83189876d4d389f43b7dd2e925aa112e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditor.NPCConversation
-  CurrentIDCounter: 19
-  json: "{\"Options\":[{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":3}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":-29.5,\"yPos\":-1140},\"ID\":1,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u042D\u0442\u043E \u0435\u0449\u0435 \u043F\u043E\u0447\u0435\u043C\u0443?\",\"parentUIDs\":[0],\"SpeechUID\":-1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":5}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":-21.5,\"yPos\":-919},\"ID\":4,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u0422\u0430\u043A \u0435\u0441\u043B\u0438 \u0441\u0442\u0440\u0430\u043D\u043D\u044B\u0435 \u0432\u0435\u0449\u0438 \u0442\u0443\u0442 \u043F\u0440\u043E\u0438\u0441\u0445\u043E\u0434\u044F\u0442, \u0447\u0435\u0433\u043E-\u0436\u0435 \u0442\u044B \u0442\u043E\u0433\u0434\u0430 \u0437\u0434\u0435\u0441\u044C \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0448\u044C?\",\"parentUIDs\":[3],\"SpeechUID\":-1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":9}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":-18.5,\"yPos\":-384},\"ID\":8,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u0421\u043A\u043E\u043B\u044C\u043A\u043E?\",\"parentUIDs\":[7],\"SpeechUID\":-1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":11}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":-35.5,\"yPos\":-175},\"ID\":10,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u0442\u044B \u043C\u043D\u0435 \u043C\u043E\u0437\u0433\u0438 \u043D\u0435 \u043F\u0443\u0434\u0440\u044C, \u044F \u0441\u043F\u0440\u0430\u0448\u0438\u0432\u0430\u044E \u0441\u043A\u043E\u043B\u044C\u043A\u043E???\",\"parentUIDs\":[9],\"SpeechUID\":-1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":13}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":-38.5,\"yPos\":50},\"ID\":12,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u0442\u044B \u0447\u0435 \u0434\u0440\u0443\u0436\u043E\u043A, \u0443 \u043C\u0435\u043D\u044F \u043D\u0435\u0442 \u0441\u0442\u043E\u043B\u044C\u043A\u043E \u0434\u0435\u043D\u0435\u0433\",\"parentUIDs\":[11],\"SpeechUID\":-1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":15}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":57.5,\"yPos\":554},\"ID\":14,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u043D\u0430 \u0434\u0435\u0440\u0436\u0438 \u043C\u043E\u0438 \u043A\u0440\u043E\u0432\u043D\u044B\u0435\",\"parentUIDs\":[13,17],\"SpeechUID\":-1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":17}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":353.5,\"yPos\":316},\"ID\":16,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u041F\u043E\u0433\u043E\u0434\u0438, \u044F \u0435\u0449\u0435 \u043D\u0435 \u0432\u0441\u0435 \u043A\u0443\u043F\u0438\u043B\",\"parentUIDs\":[13,17],\"SpeechUID\":-1}],\"Parameters\":[],\"SpeechNodes\":[{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":1}],\"EditorInfo\":{\"isRoot\":true,\"xPos\":106.5,\"yPos\":-1294},\"ID\":0,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439 \u043F\u043E\u043A\u0443\u043F\u0430\u0442\u0435\u043B\u044C! \u041D\u0435 \u043E\u0436\u0438\u0434\u0430\u043B \u0447\u0442\u043E \u043A\u0442\u043E-\u0442\u043E \u0441\u044E\u0434\u0430 \u043F\u0440\u0438\u0435\u0434\u0435\u0442, \u0432 \u0442\u0430\u043A\u043E\u0435 \u0437\u0430\u0445\u043E\u043B\u0443\u0441\u0442\u044C\u0435\",\"parentUIDs\":[],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":4}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":114.5,\"yPos\":-1057},\"ID\":3,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u041D\u0443 \u0432 \u043F\u0440\u044F\u043C\u043E\u043C, \u0437\u0434\u0435\u0441\u044C \u043C\u0435\u0441\u044F\u0446 \u043D\u0430\u0437\u0430\u0434 \u043D\u0430\u0447\u0430\u043B\u0438 \u043F\u0440\u043E\u0438\u0441\u0445\u043E\u0434\u0438\u0442\u044C \u0441\u0442\u0440\u0430\u043D\u043D\u044B\u0435 \u0432\u0435\u0449\u0438 \u0432 \u043B\u0435\u0441\u0443, \u0443\u0436\u0435 \u0443 \u0432\u0441\u0435\u0445 \u044D\u0442\u043E \u043D\u0430 \u0441\u043B\u0443\u0445\u0443, \u0434\u0430\u0436\u0435 \u043F\u043E\u043B\u0438\u0446\u0438\u044F \u043E\u0442\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442\u0441\u044F \u0432\u044B\u044F\u0441\u043D\u044F\u0442\u044C \u0447\u0442\u043E \u0437\u0434\u0435\u0441\u044C \u0441\u043B\u0443\u0447\u0438\u043B\u043E\u0441\u044C\",\"parentUIDs\":[1],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":6}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":122.5,\"yPos\":-792},\"ID\":5,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u041D\u0443\u0443\u0443\u0443\u0443, \u044D\u0442\u043E \u0434\u043E\u043B\u0433\u0430\u044F \u0438\u0441\u0442\u043E\u0440\u0438\u044F, \u0442\u044B \u043F\u0440\u043E\u0441\u0442\u043E \u0437\u043D\u0430\u0439, \u044F \u0442\u0435\u0431\u044F \u043F\u0440\u0435\u0434\u0443\u043F\u0440\u0435\u0434\u0438\u043B, \u0430 \u0442\u044B \u0443\u0436\u0435 \u0441\u0430\u043C \u0440\u0435\u0448\u0430\u0439 \u0438\u0434\u0442\u0438 \u043B\u0438 \u0442\u0435\u0431\u0435 \u0442\u0443\u0434\u0430 \u0438\u043B\u0438 \u043D\u0435\u0442\",\"parentUIDs\":[4],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":7}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":129.5,\"yPos\":-655},\"ID\":6,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u0445\u043E\u0442\u044F \u0437\u043D\u0430\u0435\u0448\u044C \u044F \u043C\u043E\u0433\u0443 \u0442\u0435\u0431\u0435 \u0440\u0430\u0441\u0441\u043A\u0430\u0437\u0430\u0442\u044C \u043F\u043E\u0447\u0435\u043C\u0443 \u044F \u0442\u0443\u0442 \u0434\u043E \u0441\u0438\u0445 \u043F\u043E\u0440 \u0440\u0430\u0431\u043E\u0442\u0430\u044E\",\"parentUIDs\":[5],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":8}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":125.5,\"yPos\":-517},\"ID\":7,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u043D\u043E \u0441 \u0442\u0435\u0431\u044F \u0434\u0435\u043D\u044E\u0436\u043A\u0438 \u0434\u0440\u0443\u0436\u043E\u043A\",\"parentUIDs\":[6],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":10}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":124.5,\"yPos\":-297},\"ID\":9,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u041D\u0435 \u043C\u0430\u043B\u043E.\",\"parentUIDs\":[8],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":12}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":132.5,\"yPos\":-78},\"ID\":11,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u041D\u0443\u0443\u0443 \u044D\u043C \u043F\u044F\u0442\u0438\u0445\u0430\u0442\u043A\u0443 \u0434\u0430\u0432\u0430\u0439 \u0438 \u0440\u0430\u0441\u0441\u043A\u0430\u0436\u0443 \",\"parentUIDs\":[10],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":14},{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":16}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":157.5,\"yPos\":166},\"ID\":13,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u041D\u0443 \u0438 \u0432\u0441\u0435 \u0442\u043E\u0433\u0434\u0430, \u0434\u0430\u0432\u0430\u0439 \u0432\u044B\u043A\u043B\u0430\u0434\u044B\u0432\u0430\u0439 \u0432\u0441\u0435 \u0447\u0442\u043E \u0432\u0437\u044F\u043B \u0438 \u043E\u043F\u043B\u0430\u0447\u0438\u0432\u0430\u0439 \",\"parentUIDs\":[12],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[],\"EditorInfo\":{\"isRoot\":false,\"xPos\":98.5,\"yPos\":722},\"ID\":15,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u043D\u0430\u0434\u0435\u044E\u0441\u044C \u0442\u044B \u043D\u0435 \u043F\u043E\u0436\u0430\u043B\u0435\u0435\u0448\u044C\",\"parentUIDs\":[14],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":16},{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":14}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":537,\"yPos\":411},\"ID\":17,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u0412\u0441\u0435 \u0432\u0437\u044F\u043B?\",\"parentUIDs\":[16],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0}]}"
+  CurrentIDCounter: 17
+  json: "{\"Options\":[{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":3}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":148.5,\"yPos\":-1084},\"ID\":1,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u042D\u0442\u043E \u0435\u0449\u0435 \u043F\u043E\u0447\u0435\u043C\u0443?\",\"parentUIDs\":[0],\"SpeechUID\":-1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":5}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":156.5,\"yPos\":-863},\"ID\":4,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u0422\u0430\u043A \u0435\u0441\u043B\u0438 \u0441\u0442\u0440\u0430\u043D\u043D\u044B\u0435 \u0432\u0435\u0449\u0438 \u0442\u0443\u0442 \u043F\u0440\u043E\u0438\u0441\u0445\u043E\u0434\u044F\u0442, \u0447\u0435\u0433\u043E-\u0436\u0435 \u0442\u044B \u0442\u043E\u0433\u0434\u0430 \u0437\u0434\u0435\u0441\u044C \u0440\u0430\u0431\u043E\u0442\u0430\u0435\u0448\u044C?\",\"parentUIDs\":[3],\"SpeechUID\":-1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":9}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":159.5,\"yPos\":-328},\"ID\":8,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u0421\u043A\u043E\u043B\u044C\u043A\u043E?\",\"parentUIDs\":[7],\"SpeechUID\":-1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":11}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":142.5,\"yPos\":-119},\"ID\":10,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u0442\u044B \u043C\u043D\u0435 \u043C\u043E\u0437\u0433\u0438 \u043D\u0435 \u043F\u0443\u0434\u0440\u044C, \u044F \u0441\u043F\u0440\u0430\u0448\u0438\u0432\u0430\u044E \u0441\u043A\u043E\u043B\u044C\u043A\u043E???\",\"parentUIDs\":[9],\"SpeechUID\":-1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":13}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":139.5,\"yPos\":106},\"ID\":12,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u0442\u044B \u0447\u0435 \u0434\u0440\u0443\u0436\u043E\u043A, \u0443 \u043C\u0435\u043D\u044F \u043D\u0435\u0442 \u0441\u0442\u043E\u043B\u044C\u043A\u043E \u0434\u0435\u043D\u0435\u0433\",\"parentUIDs\":[11],\"SpeechUID\":-1},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":15}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":128.5,\"yPos\":352},\"ID\":14,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u043D\u0430 \u0434\u0435\u0440\u0436\u0438 \u043C\u043E\u0438 \u043A\u0440\u043E\u0432\u043D\u044B\u0435\",\"parentUIDs\":[13],\"SpeechUID\":-1},{\"Connections\":[],\"EditorInfo\":{\"isRoot\":false,\"xPos\":572.5,\"yPos\":346},\"ID\":16,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u041F\u043E\u0433\u043E\u0434\u0438, \u044F \u0435\u0449\u0435 \u043D\u0435 \u0432\u0441\u0435 \u043A\u0443\u043F\u0438\u043B\",\"parentUIDs\":[13],\"SpeechUID\":-1}],\"Parameters\":[],\"SpeechNodes\":[{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":1}],\"EditorInfo\":{\"isRoot\":true,\"xPos\":284.5,\"yPos\":-1237},\"ID\":0,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u0417\u0434\u0440\u0430\u0432\u0441\u0442\u0432\u0443\u0439 \u043F\u043E\u043A\u0443\u043F\u0430\u0442\u0435\u043B\u044C! \u041D\u0435 \u043E\u0436\u0438\u0434\u0430\u043B \u0447\u0442\u043E \u043A\u0442\u043E-\u0442\u043E \u0441\u044E\u0434\u0430 \u043F\u0440\u0438\u0435\u0434\u0435\u0442, \u0432 \u0442\u0430\u043A\u043E\u0435 \u0437\u0430\u0445\u043E\u043B\u0443\u0441\u0442\u044C\u0435\",\"parentUIDs\":[],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":4}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":292.5,\"yPos\":-1001},\"ID\":3,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u041D\u0443 \u0432 \u043F\u0440\u044F\u043C\u043E\u043C, \u0437\u0434\u0435\u0441\u044C \u043C\u0435\u0441\u044F\u0446 \u043D\u0430\u0437\u0430\u0434 \u043D\u0430\u0447\u0430\u043B\u0438 \u043F\u0440\u043E\u0438\u0441\u0445\u043E\u0434\u0438\u0442\u044C \u0441\u0442\u0440\u0430\u043D\u043D\u044B\u0435 \u0432\u0435\u0449\u0438 \u0432 \u043B\u0435\u0441\u0443, \u0443\u0436\u0435 \u0443 \u0432\u0441\u0435\u0445 \u044D\u0442\u043E \u043D\u0430 \u0441\u043B\u0443\u0445\u0443, \u0434\u0430\u0436\u0435 \u043F\u043E\u043B\u0438\u0446\u0438\u044F \u043E\u0442\u043A\u0430\u0437\u044B\u0432\u0430\u0435\u0442\u0441\u044F \u0432\u044B\u044F\u0441\u043D\u044F\u0442\u044C \u0447\u0442\u043E \u0437\u0434\u0435\u0441\u044C \u0441\u043B\u0443\u0447\u0438\u043B\u043E\u0441\u044C\",\"parentUIDs\":[1],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":6}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":300.5,\"yPos\":-736},\"ID\":5,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u041D\u0443\u0443\u0443\u0443\u0443, \u044D\u0442\u043E \u0434\u043E\u043B\u0433\u0430\u044F \u0438\u0441\u0442\u043E\u0440\u0438\u044F, \u0442\u044B \u043F\u0440\u043E\u0441\u0442\u043E \u0437\u043D\u0430\u0439, \u044F \u0442\u0435\u0431\u044F \u043F\u0440\u0435\u0434\u0443\u043F\u0440\u0435\u0434\u0438\u043B, \u0430 \u0442\u044B \u0443\u0436\u0435 \u0441\u0430\u043C \u0440\u0435\u0448\u0430\u0439 \u0438\u0434\u0442\u0438 \u043B\u0438 \u0442\u0435\u0431\u0435 \u0442\u0443\u0434\u0430 \u0438\u043B\u0438 \u043D\u0435\u0442\",\"parentUIDs\":[4],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[{\"__type\":\"EditableSpeechConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":7}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":308.5,\"yPos\":-601},\"ID\":6,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u0445\u043E\u0442\u044F \u0437\u043D\u0430\u0435\u0448\u044C \u044F \u043C\u043E\u0433\u0443 \u0442\u0435\u0431\u0435 \u0440\u0430\u0441\u0441\u043A\u0430\u0437\u0430\u0442\u044C \u043F\u043E\u0447\u0435\u043C\u0443 \u044F \u0442\u0443\u0442 \u0434\u043E \u0441\u0438\u0445 \u043F\u043E\u0440 \u0440\u0430\u0431\u043E\u0442\u0430\u044E\",\"parentUIDs\":[5],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":8}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":303.5,\"yPos\":-461},\"ID\":7,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u043D\u043E \u0441 \u0442\u0435\u0431\u044F \u0434\u0435\u043D\u044E\u0436\u043A\u0438 \u0434\u0440\u0443\u0436\u043E\u043A\",\"parentUIDs\":[6],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":10}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":304.5,\"yPos\":-242},\"ID\":9,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u041D\u0435 \u043C\u0430\u043B\u043E.\",\"parentUIDs\":[8],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":12}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":310.5,\"yPos\":-22},\"ID\":11,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u041D\u0443\u0443\u0443 \u044D\u043C \u043F\u044F\u0442\u0438\u0445\u0430\u0442\u043A\u0443 \u0434\u0430\u0432\u0430\u0439 \u0438 \u0440\u0430\u0441\u0441\u043A\u0430\u0436\u0443 \",\"parentUIDs\":[10],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":14},{\"__type\":\"EditableOptionConnection:#DialogueEditor\",\"Conditions\":[],\"NodeUID\":16}],\"EditorInfo\":{\"isRoot\":false,\"xPos\":335.5,\"yPos\":222},\"ID\":13,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u041D\u0443 \u0438 \u0432\u0441\u0435 \u0442\u043E\u0433\u0434\u0430, \u0434\u0430\u0432\u0430\u0439 \u0432\u044B\u043A\u043B\u0430\u0434\u044B\u0432\u0430\u0439 \u0432\u0441\u0435 \u0447\u0442\u043E \u0432\u0437\u044F\u043B \u0438 \u043E\u043F\u043B\u0430\u0447\u0438\u0432\u0430\u0439 \",\"parentUIDs\":[12],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0},{\"Connections\":[],\"EditorInfo\":{\"isRoot\":false,\"xPos\":320.5,\"yPos\":468},\"ID\":15,\"ParamActions\":[],\"TMPFontGUID\":null,\"Text\":\"\u043D\u0430\u0434\u0435\u044E\u0441\u044C \u0442\u044B \u043D\u0435 \u043F\u043E\u0436\u0430\u043B\u0435\u0435\u0448\u044C\",\"parentUIDs\":[14],\"AdvanceDialogueAutomatically\":false,\"AudioGUID\":null,\"AutoAdvanceShouldDisplayOption\":false,\"IconGUID\":null,\"Name\":\"SELLER:\",\"OptionUIDs\":null,\"SpeechUID\":0,\"TimeUntilAdvance\":0,\"Volume\":0}]}"
   saveVersion: 110
   DefaultName: 
   DefaultSprite: {fileID: 0}
@@ -175408,27 +175319,11 @@ MonoBehaviour:
   - {fileID: 1731424813}
   - {fileID: 1731424812}
   - {fileID: 1731424811}
-  - {fileID: 1731424826}
   ContinueFont: {fileID: 0}
   EndConversationFont: {fileID: 0}
   Event:
     m_PersistentCalls:
       m_Calls: []
---- !u!114 &9073766142481002335
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3655956167540923143}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f3610055da26e204083c2e3a6b1a6612, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::DialogueEditorManager
-  checkCompleteTasksNotepad: {fileID: 8124028324042888989}
-  checkpointManager: {fileID: 9073766142481002328}
-  hasBoughtItemsInShop: 0
 --- !u!4 &9076532713854959631
 Transform:
   m_ObjectHideFlags: 0
