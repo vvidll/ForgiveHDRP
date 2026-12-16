@@ -32,7 +32,7 @@ namespace _Project.Scripts.InventoryScripts
                 if (ConversationManager.Instance.IsConversationActive)
                 {
                     ConversationManager.Instance.SetBool("isInInventoryItemsShop", completeMissionItemsForSurvival);
-                    Debug.Log("completeMissionItemsForSurvival: " + completeMissionItemsForSurvival);
+                    //Debug.Log("completeMissionItemsForSurvival: " + completeMissionItemsForSurvival);
                 }
             }
 
@@ -43,7 +43,7 @@ namespace _Project.Scripts.InventoryScripts
                 if (ConversationManager.Instance.IsConversationActive)
                 {
                     ConversationManager.Instance.SetBool("isInInventoryItemsShop", completeMissionItemsForSurvival);
-                    Debug.Log("completeMissionItemsForSurvival: " + completeMissionItemsForSurvival);
+                    //Debug.Log("completeMissionItemsForSurvival: " + completeMissionItemsForSurvival);
                 }
             }
         }
