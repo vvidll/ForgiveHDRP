@@ -1,8 +1,6 @@
 using System;
-using System.Collections.Generic;
 using System.IO;
 using _Project.Scripts.CarScripts;
-using _Project.Scripts.DialogueSystem.DialogueWithSalerScripts;
 using _Project.Scripts.InteractScripts;
 using _Project.Scripts.InteractScripts.CarInteractScripts;
 using _Project.Scripts.InventoryScripts;
@@ -40,7 +38,7 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
         [Header("References From Other Classes")]
         [SerializeField] DrivingPlayer drivingPlayer;
         [SerializeField] InteractionDoorCar interactionDoorCar;
-        [SerializeField] DialogueWithSeller dialogueWithSaler;
+        [SerializeField] DialogueEditorManager dialogueWithSaler;
         [SerializeField] TeleportCar teleportCar;
         [SerializeField] CheckCompleteTasksNotepad checkCompleteTasksNotepad;
         [SerializeField] CommonInteractionItems[] commonEnabledInteractionItems; // array enabled items
@@ -143,7 +141,7 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
             dialogueWithSaler.hasBoughtItemsInShop = saveDataPlayer.hasBoughtItemsInShop;
 
             checkCompleteTasksNotepad.completeMissionItemsForSurvival = saveDataPlayer.completeMissionItemsForSurvival;
-            dialogueWithSaler.isChangeLayerSeller = saveDataPlayer.isChangeLayerSeller;
+            //dialogueWithSaler.isChangeLayerSeller = saveDataPlayer.isChangeLayerSeller;
 
             if (dialogueWithSaler.hasBoughtItemsInShop == true && checkCompleteTasksNotepad.completeMissionItemsForSurvival == true)
             {
@@ -194,7 +192,7 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
             saveDataPlayer.hasBoughtItemsInShop = dialogueWithSaler.hasBoughtItemsInShop;
 
             saveDataPlayer.completeMissionItemsForSurvival = checkCompleteTasksNotepad.completeMissionItemsForSurvival;
-            saveDataPlayer.isChangeLayerSeller = dialogueWithSaler.isChangeLayerSeller;
+            //saveDataPlayer.isChangeLayerSeller = dialogueWithSaler.isChangeLayerSeller;
 
             saveDataPlayer.isSecondLocation = teleportCar.isSecondLocation;
 
@@ -297,7 +295,7 @@ public class SaveDataPlayer
 
     public bool completeMissionItemsForSurvival;
 
-    public bool isChangeLayerSeller;
+    //public bool isChangeLayerSeller;
 
     //public GameObject[] itemInteract;
     //public GameObject[] toggleIsOnInNotepad;

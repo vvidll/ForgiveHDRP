@@ -1,4 +1,4 @@
-using _Project.Scripts.DialogueSystem.DialogueWithSalerScripts;
+using DialogueEditor;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -15,7 +15,6 @@ namespace _Project.Scripts.GameMenuScripts
         [SerializeField] GameObject panelConfirmationWindowForSaves;
 
         [Header("References")]
-        [SerializeField] DialogueWithSeller dialogue;
         [SerializeField] SettingsGraphics settingsGraphics;
         [SerializeField] SettingsVolumeAmbientOcclusion postProcess;
         [SerializeField] SettingsVolumeFogQuality postProcessFogQuality;
@@ -36,7 +35,7 @@ namespace _Project.Scripts.GameMenuScripts
 
         public void ShowPanelMenuButtons()
         {
-            if (Input.GetKeyDown(KeyCode.Escape) && dialogue.isStartDialogue == false)
+            if (Input.GetKeyDown(KeyCode.Escape))
             {
                 switch (pressKeyESC)
                 {
