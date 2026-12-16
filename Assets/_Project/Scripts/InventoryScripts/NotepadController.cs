@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace _Project.Scripts.NotepadScripts
+namespace _Project.Scripts.InventoryScripts
 {
     public class NotepadController : DisableAndEnableMovementAndCursorController
     {

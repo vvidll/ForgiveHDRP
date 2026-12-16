@@ -1,9 +1,9 @@
 using _Project.Scripts.CarScripts;
 using _Project.Scripts.CheckpointsScripts;
-using _Project.Scripts.DialogueSystem.DialogueWithSalerScripts;
 using _Project.Scripts.InventoryScripts;
 using _Project.Scripts.PlayerScripts;
 using _Project.Scripts.ProjectSettingsScripts;
+using DialogueEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,7 +17,7 @@ namespace _Project.Scripts.MissionsScripts
         [Header("References From Other Classes")]
         [SerializeField] DrivingPlayer drivingPlayer;
         [SerializeField] CheckCompleteTasksNotepad checkCompleteTasksNotepad;
-        [SerializeField] DialogueWithSeller dialogueWithSaler;
+        [SerializeField] DialogueEditorManager dialogueWithSaler;
         [SerializeField] TeleportCar teleportCar;
         [SerializeField] BuildingManager buildingManagerTent;
 
@@ -125,13 +125,17 @@ namespace _Project.Scripts.MissionsScripts
 
         public override void OnTick()
         {
-            if (drivingPlayer.isInCar == false && isFindSuitableLocation == false 
-                && choiseMissionSettings.isCurrentFirstMissionActive == false) 
+            if (drivingPlayer.isInCar == false 
+                && isFindSuitableLocation == false 
+                && choiseMissionSettings.isCurrentFirstMissionActive == false
+                && checkCompleteTasksNotepad.completeMissionItemsForSurvival == false) 
                 ShowMissionBuyItemsShopForSurvival();
 
+            /*
             if (checkCompleteTasksNotepad.completeMissionItemsForSurvival == true &&
                 dialogueWithSaler.hasBoughtItemsInShop == true && isFindSuitableLocation == false) 
                 ShowMissionSitInCar();
+            */
 
             if (buildingManagerTent.isHasPlacedItem == true && isHasPrepareFood == false)
                 ShowMissionPrepareFood();
@@ -144,16 +148,12 @@ namespace _Project.Scripts.MissionsScripts
         {
             windowMissionBuyItemsForSurvival.SetActive(true);
 
-            //checkpointManager.activeCheckpointsArray[0].SetActive(true);
-
             itemsForCarRepair.SetActive(false);
             itemsForSurvivalInNight.SetActive(true);
         }
 
         public void ShowMissionSitInCar() 
         {
-            //checkpointManager.activeCheckpointsArray[2].SetActive(true);
-
             if (leftDoorObject.layer == LayerMask.NameToLayer("Default"))
                 leftDoorObject.layer = LayerMask.NameToLayer("Interaction");
 
@@ -167,8 +167,6 @@ namespace _Project.Scripts.MissionsScripts
         {
             isFindSuitableLocation = true;
 
-            //checkpointManager.activeCheckpointsArray[3].SetActive(true);
-
             windowMissionSitInCar.SetActive(false);
             imageHintMissionSitInCar.gameObject.SetActive(false);
 
@@ -180,8 +178,6 @@ namespace _Project.Scripts.MissionsScripts
 
         public void ShowMissionSetUpBonfire() 
         {
-            //checkpointManager.activeCheckpointsArray[4].SetActive(true);
-
             windowMissionFindSuitableLocation.SetActive(false);
             markerSuitableLocationOnCompass.SetActive(false);
 

@@ -1,4 +1,3 @@
-using _Project.Scripts.DialogueSystem.DialogueWithSalerScripts;
 using _Project.Scripts.InventoryScripts;
 using _Project.Scripts.MissionsScripts;
 using _Project.Scripts.OdinSerializerSavesAndLoads;
@@ -32,7 +31,7 @@ namespace _Project.Scripts.InteractScripts.CarInteractScripts
         [Header("References From Other Classes")]
         [SerializeField] TransitionsController transitionsController;
         [SerializeField] CheckCompleteTasksNotepad checkCompleteTasksNotepad;
-        [SerializeField] DialogueWithSeller dialogueWithSaler;
+        [SerializeField] DialogueEditorManager dialogueWithSaler;
         [SerializeField] DrivingPlayer drivingPlayer;
         [SerializeField] ShowMissionsManager showMissionsManager;
 

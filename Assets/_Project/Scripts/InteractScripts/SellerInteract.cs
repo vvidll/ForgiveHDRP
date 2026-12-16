@@ -1,4 +1,3 @@
-using _Project.Scripts.DialogueSystem.DialogueWithSalerScripts;
 using _Project.Scripts.TextScripts;
 using DialogueEditor;
 using TMPro;
@@ -13,8 +12,7 @@ namespace _Project.Scripts.InteractScripts
 
         [SerializeField] NPCConversation npcConversation;
 
-        [SerializeField] DialogueWithSeller dialogue;
-        [SerializeField] TypingText typingText;
+        //[SerializeField] TypingText typingText;
         
         [SerializeField] TMP_Text tmpTextTalkWithSaler;
 
@@ -27,6 +25,7 @@ namespace _Project.Scripts.InteractScripts
             //if (PlayerPrefs.HasKey(CommonDialogueWithSeller.CurrentDialogueIndexKey))
               //  DialogueWithSeller.currentDialogueIndex = CommonDialogueWithSeller.LoadCurrentDialogue(DialogueWithSeller.currentDialogueIndex);
         }
+
         public void Interact()
         {
             // Dialogue system

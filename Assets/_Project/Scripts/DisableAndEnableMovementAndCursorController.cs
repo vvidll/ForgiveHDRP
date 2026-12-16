@@ -1,6 +1,6 @@
 using _Project.Scripts.CameraScripts;
 using _Project.Scripts.InterfaceScripts;
-using _Project.Scripts.NotepadScripts;
+using _Project.Scripts.InventoryScripts;
 using _Project.Scripts.PlayerScripts;
 using UnityEngine;
 
@@ -51,19 +51,19 @@ namespace _Project.Scripts
             ShowCursor();
         }
 
-        public void HideCursor()
+        private void HideCursor()
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
         }
 
-        public void ShowCursor()
+        private void ShowCursor()
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
 
-        public void DisableScripts() 
+        private void DisableScripts() 
         {
             playerMovement.enabled = false;
             cameraController.enabled = false;
@@ -75,7 +75,7 @@ namespace _Project.Scripts
 
         }
 
-        public void EnableScripts() 
+        private void EnableScripts() 
         {
             playerMovement.enabled = true;
             cameraController.enabled = true;

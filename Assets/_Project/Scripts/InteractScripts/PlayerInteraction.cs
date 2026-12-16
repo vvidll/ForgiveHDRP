@@ -1,10 +1,8 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using _Project.Scripts.DialogueSystem.DialogueWithSalerScripts;
 using _Project.Scripts.InventoryScripts;
 using _Project.Scripts.MissionsScripts;
 using Cysharp.Threading.Tasks;
+using DialogueEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -30,7 +28,6 @@ namespace _Project.Scripts.InteractScripts
         Coroutine checkCoroutine;
 
         [Header("References From Other Classes")]
-        [SerializeField] DialogueWithSeller dialogueWithSaler;
         [SerializeField] TriggerTeleportCarNextLocation triggerTeleportCarNextLocation;
         [SerializeField] BuildingManager buildingManagerBonfire;
         [SerializeField] BuildingManager buildingManagerSleepingBag;
@@ -83,7 +80,7 @@ namespace _Project.Scripts.InteractScripts
                     hitSomething = true;
                     interactable.Description();
 
-                    if (Input.GetKeyDown(KeyCode.F) && dialogueWithSaler.isStartDialogue == false)
+                    if (Input.GetKeyDown(KeyCode.F) && !ConversationManager.Instance.IsConversationActive)
                     {
                         Debug.Log("Key F was pressed");
                         interactable.Interact();
