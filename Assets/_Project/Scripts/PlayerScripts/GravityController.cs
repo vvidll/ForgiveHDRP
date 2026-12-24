@@ -2,14 +2,15 @@ using UnityEngine;
 
 namespace _Project.Scripts.PlayerScripts
 {
-    [RequireComponent(typeof(CharacterController))]
+    //[RequireComponent(typeof(CharacterController))]
     public class GravityController : MonoBehaviour
     {
+        //[SerializeField] protected Rigidbody rb;
         [SerializeField] protected CharacterController characterController;
 
         [SerializeField] Transform groundCheck;
         [SerializeField] LayerMask groundMask;
-        [SerializeField] float groundDistance = 0.4f;
+        [SerializeField] float groundDistance = 0.1f;
 
         protected float Gravity = -9.81f;
 
@@ -18,10 +19,11 @@ namespace _Project.Scripts.PlayerScripts
 
         private void Awake()
         {
+            //rb = GetComponent<Rigidbody>();
             characterController = GetComponent<CharacterController>();
         }
 
-        public void CheckGravity()
+        protected void CheckGravity()
         {
             IsGrounded = Physics.CheckSphere(groundCheck.position, groundDistance, groundMask);
 
@@ -33,7 +35,10 @@ namespace _Project.Scripts.PlayerScripts
             characterController.Move(Velocity * Time.deltaTime);
         }
 
-
+        /*protected void MoveVelocity() 
+        {
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x, Velocity.y, rb.linearVelocity.z);
+        }*/
 
     }
 }

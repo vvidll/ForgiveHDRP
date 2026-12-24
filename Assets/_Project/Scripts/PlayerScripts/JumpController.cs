@@ -4,6 +4,7 @@ using _Project.Scripts.AudioScripts;
 using _Project.Scripts.InterfaceScripts;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace _Project.Scripts.PlayerScripts
 {
@@ -20,34 +21,47 @@ namespace _Project.Scripts.PlayerScripts
 
         private void Update()
         {
-            if (drivingPlayer.isInCar == false) 
+            if (!drivingPlayer.isInCar) 
             {
                 CheckJumping();
             }
 
         }
 
-        public void CheckJumping()
+        /*private void FixedUpdate()
+        {
+            MoveVelocity();
+
+            if (_isJumping == 1) 
+            {
+                Velocity.y = jumpForce;
+                MoveVelocity();
+            }
+
+        }*/
+
+        private void CheckJumping()
         {
 
-            if (Input.GetKeyDown(KeyCode.Space) && IsGrounded)
+            if (Keyboard.current.spaceKey.wasPressedThisFrame && IsGrounded && _isJumping == 0)
             {
-                _isJumping = 1; // 1 - run without jump
-                animator.SetBool("isJumping", true);
-
-                audioManager.PlayAudioForGrassStartJump();
-
-                Jump();
-
+                Jump().Forget();
             }
 
             CheckGravity();
         }
 
-        public void Jump()
+        private async UniTaskVoid Jump()
         {
             try 
             {
+                _isJumping = 1; // 1 - run without jump
+                animator.SetBool("isJumping", true);
+
+                await UniTask.Delay(400, cancellationToken: this.GetCancellationTokenOnDestroy());
+
+                audioManager.PlayAudioForGrassStartJump();
+
                 Velocity.y = jumpForce;
 
                 Velocity.y -= Gravity * Time.deltaTime;
@@ -63,18 +77,20 @@ namespace _Project.Scripts.PlayerScripts
             }
         }
 
-        async UniTaskVoid StopAnimateJumping()
+        private async UniTaskVoid StopAnimateJumping()
         {
             try 
             { 
                 await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy());
 
-                if (_isJumping == 1) 
+                if (_isJumping == 1 && IsGrounded) 
                 {
                     animator.SetBool("isJumping", false);
 
-                    await UniTask.Delay(500, cancellationToken: this.GetCancellationTokenOnDestroy());
+                    await UniTask.Delay(100, cancellationToken: this.GetCancellationTokenOnDestroy());
                     audioManager.PlayAudioForGrassEndJump();
+
+                    _isJumping = 0;
                 }
 
 

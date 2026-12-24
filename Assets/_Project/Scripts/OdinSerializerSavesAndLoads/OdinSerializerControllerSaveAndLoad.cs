@@ -4,6 +4,7 @@ using _Project.Scripts.CarScripts;
 using _Project.Scripts.InteractScripts;
 using _Project.Scripts.InteractScripts.CarInteractScripts;
 using _Project.Scripts.InventoryScripts;
+using _Project.Scripts.MissionsScripts;
 using _Project.Scripts.PlayerScripts;
 using _Project.Scripts.ProjectSettingsScripts;
 using OdinSerializer;
@@ -37,11 +38,18 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
 
         [Header("References From Other Classes")]
         [SerializeField] DrivingPlayer drivingPlayer;
+        [SerializeField] CarAnimation carAnimation;
         [SerializeField] InteractionDoorCar interactionDoorCar;
         [SerializeField] DialogueEditorManager dialogueWithSaler;
         [SerializeField] TeleportCar teleportCar;
         [SerializeField] CheckCompleteTasksNotepad checkCompleteTasksNotepad;
         [SerializeField] CommonInteractionItems[] commonEnabledInteractionItems; // array enabled items
+        [SerializeField] ShowMissionsManager showMissionsManager;
+
+        [Header("Missions")]
+        [SerializeField] GameObject[] missions;
+        [SerializeField] GameObject windowMissions;
+
 
         /*public GameObject[] itemInteraction
         {
@@ -94,7 +102,7 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
             }
         }
 
-        public void LoadData()
+        private void LoadData()
         {
             try
             {
@@ -123,24 +131,27 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
 
         }
 
-        public void CommonLoadData(SaveDataPlayer saveDataPlayer)
+        private void CommonLoadData(SaveDataPlayer saveDataPlayer)
         {
-            settingsInitialAnimation.isParking = saveDataPlayer.isParking;
+            settingsInitialAnimation.isParking = saveDataPlayer.isSettingsParking;
 
-            settingsInitialAnimation.carAnimator.enabled = saveDataPlayer.isAnimatorCar;
+            //settingsInitialAnimation.carAnimator.enabled = saveDataPlayer.isAnimatorCar;
 
             settingsInitialAnimation.isFirstLaunchGame = saveDataPlayer.isFirtsLaunchGame;
             drivingPlayer.isInCar = saveDataPlayer.isInCar;
             settingsInitialAnimation.isEnoughPlayInitialAnimation = saveDataPlayer.isEnoughPlayInitialAnimation;
 
-            LoadParent(saveDataPlayer);
+            //LoadParent(saveDataPlayer);
 
-            this.transform.position = saveDataPlayer.playerPosition;
-            this.transform.rotation = saveDataPlayer.playerRotation;
+            this.transform.localPosition = saveDataPlayer.playerPosition;
+            this.transform.localRotation = saveDataPlayer.playerRotation;
 
             dialogueWithSaler.hasBoughtItemsInShop = saveDataPlayer.hasBoughtItemsInShop;
+            Debug.Log("hasBoughtItemsInShop: " + dialogueWithSaler.hasBoughtItemsInShop);
 
             checkCompleteTasksNotepad.completeMissionItemsForSurvival = saveDataPlayer.completeMissionItemsForSurvival;
+            Debug.Log("completeMissionItemsForSurvival: " + checkCompleteTasksNotepad.completeMissionItemsForSurvival);
+
             //dialogueWithSaler.isChangeLayerSeller = saveDataPlayer.isChangeLayerSeller;
 
             if (dialogueWithSaler.hasBoughtItemsInShop == true && checkCompleteTasksNotepad.completeMissionItemsForSurvival == true)
@@ -151,13 +162,24 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
 
             teleportCar.isSecondLocation = saveDataPlayer.isSecondLocation;
 
-            Debug.Log($"Position: {this.transform.position}\nRotation: {this.transform.rotation}");
+            //Debug.Log($"Position: {this.transform.position}\nRotation: {this.transform.rotation}");
 
             if (settingsInitialAnimation.isParking == true)
             {
                 settingsInitialAnimation.positionCarAfterParking = saveDataPlayer.carPosition;
                 settingsInitialAnimation.rotationCarAfterParking = saveDataPlayer.carRotation;
             }
+
+            carAnimation.isParkingEndFirstLocation = saveDataPlayer.isParkingEndFirstLocation;
+            carAnimation.isParkingEndSecondLocation = saveDataPlayer.isParkingEndSecondLocation;
+
+            if (!teleportCar.isSecondLocation) carAnimation.carAnimator.SetBool("isParkingEndFirstLocation", true);
+
+            else
+                carAnimation.carAnimator.SetBool("isParkingEndSecondLocation", true);
+
+            Debug.Log($"isParkingEndFirstLocation: {saveDataPlayer.isParkingEndFirstLocation}\n" +
+                $"isParkingEndSecondLocation: {saveDataPlayer.isParkingEndSecondLocation}");
 
             // idk working it or not
             carTransform.position = saveDataPlayer.carPosition;
@@ -168,26 +190,28 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
                 rigBuilder.layers[i].active = saveDataPlayer.isLayersRigBuilderPlayer;
             }
 
+            LoadMission(saveDataPlayer);
+
             //this.itemInteraction = this.saveDataPlayer.itemInteract;
 
             //this.toggleIsOnInNotepad = this.saveDataPlayer.toggleIsOnInNotepad;
         }
 
-        public void CommonSaveData(SaveDataPlayer saveDataPlayer) 
+        private void CommonSaveData(SaveDataPlayer saveDataPlayer) 
         {
             settingsInitialAnimation.OffInitialAnimation();
 
-            saveDataPlayer.isParking = settingsInitialAnimation.isParking;
+            saveDataPlayer.isSettingsParking = settingsInitialAnimation.isParking;
 
             // for positionCarAfterParking and rotationCarAfterParking
-            saveDataPlayer.isAnimatorCar = settingsInitialAnimation.carAnimator.enabled;
+            //saveDataPlayer.isAnimatorCar = settingsInitialAnimation.carAnimator.enabled;
 
-            saveDataPlayer.playerPosition = this.transform.position;
-            saveDataPlayer.playerRotation = this.transform.rotation;
+            saveDataPlayer.playerPosition = this.transform.localPosition;
+            saveDataPlayer.playerRotation = this.transform.localRotation;
 
             // for player(child object) set under Empty Object(parent) 
-            if (drivingPlayer.isParentDinamicObjects == true)
-                SaveParent(drivingPlayer.isParentDinamicObjects, saveDataPlayer);
+            //if (drivingPlayer.isParentDinamicObjects == true)
+              //  SaveParent(drivingPlayer.isParentDinamicObjects, saveDataPlayer);
 
             saveDataPlayer.hasBoughtItemsInShop = dialogueWithSaler.hasBoughtItemsInShop;
 
@@ -204,7 +228,7 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
             //if (interactionDoorCar.isParentCar == false)
               //  SaveParent(interactionDoorCar.isParentCar, saveDataPlayer);
 
-            Debug.Log($"Position: {saveDataPlayer.playerPosition}\nRotation: {saveDataPlayer.playerRotation}");
+            //Debug.Log($"Position: {saveDataPlayer.playerPosition}\nRotation: {saveDataPlayer.playerRotation}");
 
             // after parking
             if (settingsInitialAnimation.isParking == true)
@@ -212,6 +236,12 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
                 saveDataPlayer.carPosition = settingsInitialAnimation.positionCarAfterParking;
                 saveDataPlayer.carRotation = settingsInitialAnimation.rotationCarAfterParking;
             }
+
+            saveDataPlayer.isParkingEndFirstLocation = carAnimation.isParkingEndFirstLocation;
+            saveDataPlayer.isParkingEndSecondLocation = carAnimation.isParkingEndSecondLocation;
+
+            Debug.Log($"isParkingEndFirstLocation: {saveDataPlayer.isParkingEndFirstLocation}\n" +
+                $"isParkingEndSecondLocation: {saveDataPlayer.isParkingEndSecondLocation}");
 
             // idk working it or not
             saveDataPlayer.carPosition = carTransform.position;
@@ -228,6 +258,8 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
                 saveDataPlayer.isLayersRigBuilderPlayer = rigBuilder.layers[i].active;
             }
 
+            SaveMission(saveDataPlayer);
+
             //this.saveDataPlayer.itemInteract = this.itemInteraction;
 
             //this.saveDataPlayer.toggleIsOnInNotepad = this.toggleIsOnInNotepad;
@@ -236,7 +268,7 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
         /// <summary>
         /// true = "DrivingPlayer" and false = "InteractionDoorCar"
         /// </summary>
-        public void SaveParent(bool parent, SaveDataPlayer saveDataPlayer) 
+        /*private void SaveParent(bool parent, SaveDataPlayer saveDataPlayer) 
         {
             Transform target = parent ? drivingPlayer.parentObject : interactionDoorCar.carParentObject;
 
@@ -252,13 +284,23 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
         /// <summary>
         /// true = "DrivingPlayer" and false = "InteractionDoorCar"
         /// </summary>
-        public void LoadParent(SaveDataPlayer saveDataPlayer) 
+        private void LoadParent(SaveDataPlayer saveDataPlayer) 
         {
             Transform targetParent = saveDataPlayer.parentId == parentNameFirst ? drivingPlayer.parentObject : interactionDoorCar.carParentObject;
 
             this.transform.SetParent(targetParent);
 
             Debug.Log(targetParent);
+        }*/
+
+        private void SaveMission(SaveDataPlayer saveDataPlayer) => saveDataPlayer.indexCurrentMission = showMissionsManager.indexCurrentMission;
+
+        private void LoadMission(SaveDataPlayer saveDataPlayer) 
+        {
+            windowMissions.SetActive(true);
+            showMissionsManager.indexCurrentMission = saveDataPlayer.indexCurrentMission;
+
+            missions[showMissionsManager.indexCurrentMission].SetActive(true);
         }
     }
 
@@ -279,9 +321,10 @@ public class SaveDataPlayer
     public Quaternion carRotation;
 
     public bool isFirtsLaunchGame;
-    public bool isParking;
+    public bool isSettingsParking;
+    public bool isParkingEndFirstLocation, isParkingEndSecondLocation;
 
-    public bool isAnimatorCar;
+    //public bool isAnimatorCar;
 
     public bool isLayersRigBuilderPlayer;
 
@@ -294,6 +337,8 @@ public class SaveDataPlayer
     public bool isSecondLocation;
 
     public bool completeMissionItemsForSurvival;
+
+    public int indexCurrentMission;
 
     //public bool isChangeLayerSeller;
 

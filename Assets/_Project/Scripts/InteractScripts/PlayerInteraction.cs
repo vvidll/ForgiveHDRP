@@ -4,6 +4,7 @@ using _Project.Scripts.MissionsScripts;
 using Cysharp.Threading.Tasks;
 using DialogueEditor;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace _Project.Scripts.InteractScripts
@@ -80,9 +81,9 @@ namespace _Project.Scripts.InteractScripts
                     hitSomething = true;
                     interactable.Description();
 
-                    if (Input.GetKeyDown(KeyCode.F) && !ConversationManager.Instance.IsConversationActive)
+                    if (Keyboard.current.fKey.wasPressedThisFrame && !ConversationManager.Instance.IsConversationActive)
                     {
-                        Debug.Log("Key F was pressed");
+                        //Debug.Log("Key F was pressed");
                         interactable.Interact();
 
                         // iteration items in notepad for check complete mission
@@ -122,7 +123,7 @@ namespace _Project.Scripts.InteractScripts
             if (hitSomething == true && isShowDescription == true)
                 interactablePlacedObjects.DescriptionBuildings();
 
-            if (Input.GetKeyDown(KeyCode.F))
+            if (Keyboard.current.fKey.wasPressedThisFrame)
             {
                 if (hitInfo.collider.name == "Firewood") 
                 {

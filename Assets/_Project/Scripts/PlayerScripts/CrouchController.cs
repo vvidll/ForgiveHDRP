@@ -1,14 +1,16 @@
 using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace _Project.Scripts.PlayerScripts
 {
-    [RequireComponent(typeof(CharacterController))]
+    //[RequireComponent(typeof(CharacterController))]
     public class CrouchController : MonoBehaviour
     {
         [SerializeField] Animator animator;
         [SerializeField] PlayerAnimation playerAnimation;
         [SerializeField] PlayerMovement playerMovement;
+        //[SerializeField] Rigidbody rb;
         [SerializeField] CharacterController characterController;
         [SerializeField] DrivingPlayer drivingPlayer;
         [SerializeField] float speedCrouch = 0.5f;
@@ -20,6 +22,7 @@ namespace _Project.Scripts.PlayerScripts
 
         private void Awake()
         {
+            //rb = GetComponent<Rigidbody>();
             characterController = GetComponent<CharacterController>();
         }
 
@@ -34,7 +37,7 @@ namespace _Project.Scripts.PlayerScripts
             if(countPressKeyC == 1 && crouchActive == true) // dont touch this
                 Crouch();
             
-            if (Input.GetKeyDown(KeyCode.LeftControl))
+            if (Keyboard.current.leftCtrlKey.wasPressedThisFrame)
             {
                 switch (countPressKeyC)
                 {
@@ -72,6 +75,7 @@ namespace _Project.Scripts.PlayerScripts
 
             playerAnimation.ChangeAnimationCrouch(playerMovement.inputKeyboard.z, playerMovement.inputKeyboard.x, crouchActive);
 
+            //rb.Move(moveCrouch * speedCrouch * Time.deltaTime, Quaternion.identity);
             characterController.Move(moveCrouch * speedCrouch * Time.deltaTime);
 
         }

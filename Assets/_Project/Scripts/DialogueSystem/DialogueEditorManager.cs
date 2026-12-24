@@ -6,6 +6,7 @@ using _Project.Scripts.MissionsScripts;
 using DialogueEditor;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class DialogueEditorManager : MonoBehaviour
 {
@@ -27,15 +28,16 @@ public class DialogueEditorManager : MonoBehaviour
     [HideInInspector]
     public bool hasBoughtItemsInShop = false;
 
-    bool isStoppingDialogue = false;
+    private bool isStoppingDialogue = false;
 
     private void Update()
     {
         ChangeLayerDefaultToInteraction();
 
-        // если нажать на пробел и одновременно выбрать вариант ответа, то диалогове окно пропадет
         if (ConversationManager.Instance.IsConversationActive)
         {
+            ChangeLayerInteractionToDefault();
+
             disableAndEnableMovementAndCursorController.DisableMovementAndShowCursor();
             ChangeSpeedScroll();
 
@@ -72,7 +74,7 @@ public class DialogueEditorManager : MonoBehaviour
 
     private void ChangeSpeedScroll() 
     {
-        if (Input.GetKey(KeyCode.Tab))
+        if (Keyboard.current.tabKey.isPressed)
         {
             ConversationManager.Instance.ScrollSpeed = fastSpeedScroll;
             skipDialogueText.gameObject.SetActive(false);
@@ -105,6 +107,16 @@ public class DialogueEditorManager : MonoBehaviour
         }
     }
 
+    private void ChangeLayerInteractionToDefault()
+    {
+        if (sellerObject.gameObject.layer == LayerMask.NameToLayer("Interaction"))
+            sellerObject.gameObject.layer = LayerMask.NameToLayer("Default");
+    }
+
+    /// <summary>
+    /// Disable "End" Button
+    /// </summary>
+    /// <returns></returns>
     private bool HasEndButton() 
     {
         var buttons = FindObjectsByType<UIConversationButton>();

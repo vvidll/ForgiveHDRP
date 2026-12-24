@@ -4,6 +4,7 @@ using _Project.Scripts.InterfaceScripts;
 using _Project.Scripts.PlayerScripts;
 using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Animator))]
 public class PlayerAnimation : MonoBehaviour
@@ -69,7 +70,7 @@ public class PlayerAnimation : MonoBehaviour
 
     public void ChangeAnimationRun(float verticalDirection)
     {
-        if (verticalDirection > 0 && Input.GetKey(KeyCode.LeftShift) && staminaSliderController.endStamina == false)
+        if (verticalDirection > 0 && Keyboard.current.leftShiftKey.isPressed && staminaSliderController.endStamina == false)
         {
             animator.SetFloat("y", 1.5f, smoothTime, Time.deltaTime);
 
@@ -90,7 +91,7 @@ public class PlayerAnimation : MonoBehaviour
 
     public void ChangeAnimationCrouch(float verticalDirection, float horizontalDirection, bool crouchActive)
     {
-        if (verticalDirection != 0 || horizontalDirection != 0 && Input.GetKeyDown(KeyCode.LeftControl)) // activate crouch, when player walking
+        if (verticalDirection != 0 || horizontalDirection != 0 && Keyboard.current.leftCtrlKey.wasPressedThisFrame) // activate crouch, when player walking
             animator.SetFloat("xCrouch", 0f, smoothTime, Time.deltaTime);
 
         if (verticalDirection == 0 || horizontalDirection == 0 && crouchActive == true) // activate crouch "idle" animation, when player stay

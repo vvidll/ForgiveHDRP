@@ -3,6 +3,7 @@ using System.Collections;
 using _Project.Scripts.MissionsScripts;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PrepareFoodController : MonoBehaviour
 {
@@ -12,7 +13,7 @@ public class PrepareFoodController : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetMouseButton(3) && missionManager.isHasPrepareFood == true) 
+        if (Mouse.current.backButton.isPressed && missionManager.isHasPrepareFood == true) 
         {
             // сделать анимацию готовки еды
 

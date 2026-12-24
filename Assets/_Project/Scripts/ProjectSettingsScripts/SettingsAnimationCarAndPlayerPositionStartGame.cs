@@ -82,6 +82,8 @@ namespace _Project.Scripts.ProjectSettingsScripts
                 playerAnimator.SetTrigger("StartTrigger");
                 carAnimator.SetTrigger("StartTrigger");
 
+                carAnimator.SetTrigger("isParking");
+
                 isEnoughPlayInitialAnimation = true;
             }
 

@@ -1,5 +1,5 @@
-using DialogueEditor;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 
@@ -35,7 +35,7 @@ namespace _Project.Scripts.GameMenuScripts
 
         public void ShowPanelMenuButtons()
         {
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 switch (pressKeyESC)
                 {
@@ -61,7 +61,7 @@ namespace _Project.Scripts.GameMenuScripts
                 }
             }
 
-            if (panelSettings.activeSelf == true && Input.GetKeyDown(KeyCode.Escape))
+            if (panelSettings.activeSelf == true && Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 pressKeyESC = 1;
 

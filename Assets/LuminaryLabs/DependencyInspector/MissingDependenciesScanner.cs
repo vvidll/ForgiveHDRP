@@ -15,7 +15,7 @@ namespace LuminaryLabs.Tools
         {
             List<MissingDependencyEntry> report = new List<MissingDependencyEntry>();
 
-            GameObject[] allGameObjects = Object.FindObjectsOfType<GameObject>();
+            GameObject[] allGameObjects = Object.FindObjectsByType<GameObject>();
             foreach (GameObject go in allGameObjects)
             {
                 MissingDependencyEntry entry = new MissingDependencyEntry();

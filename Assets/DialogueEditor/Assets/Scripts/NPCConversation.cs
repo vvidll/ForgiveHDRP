@@ -44,6 +44,7 @@ namespace DialogueEditor
 
         // Runtime vars
         public UnityEngine.Events.UnityEvent Event;
+
         public List<EditableParameter> ParameterList; // Serialized into the json string
 
         

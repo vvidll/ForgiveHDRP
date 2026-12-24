@@ -2,6 +2,7 @@ using _Project.Scripts.InterfaceScripts;
 using _Project.Scripts.PlayerScripts;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace _Project.Scripts.CameraScripts 
 {
@@ -84,8 +85,10 @@ namespace _Project.Scripts.CameraScripts
 
         public void InputMouse() 
         {
-            mouseX = Input.GetAxis("Mouse X") * sensitivityController.currentSensivity * Time.deltaTime;
-            mouseY = Input.GetAxis("Mouse Y") * sensitivityController.currentSensivity * Time.deltaTime;
+            Vector2 delta = Mouse.current.delta.ReadValue();
+
+            mouseX = delta.x * sensitivityController.currentSensivity * Time.deltaTime;
+            mouseY = delta.y * sensitivityController.currentSensivity * Time.deltaTime;
         }
 
         public void LimitsRotateCameraY()

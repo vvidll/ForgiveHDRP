@@ -1,5 +1,6 @@
 using _Project.Scripts.MissionsScripts;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 // скрипт отвечающий за общую работу постройки объектов
 public class BuildingManager : MonoBehaviour
@@ -35,29 +36,29 @@ public class BuildingManager : MonoBehaviour
 
     public void ChangePositionModelY()
     {
-        if (Input.GetKey(KeyCode.Y) && transform.localPosition.y <= 1f)
+        if (Keyboard.current.yKey.isPressed && transform.localPosition.y <= 1f)
             transform.localPosition += new Vector3(0, .01f, 0);
 
-        if (Input.GetKey(KeyCode.H) && transform.localPosition.y >= -.5f)
+        if (Keyboard.current.hKey.isPressed && transform.localPosition.y >= -.5f)
             transform.localPosition += new Vector3(0, -.01f, 0);
     }
 
     public void ChangeRotateModelY()
     {
-        if(Input.GetKey(KeyCode.Z))
+        if(Keyboard.current.zKey.isPressed)
             transform.RotateAround(transform.position, Vector3.up, 1f);
 
-        if(Input.GetKey(KeyCode.X))
+        if(Keyboard.current.xKey.isPressed)
             transform.RotateAround(transform.position, -Vector3.up, 1f);
 
     }
 
     public void ChangePositionModelZ() 
     {
-        if(Input.GetKey(KeyCode.J))
+        if(Keyboard.current.jKey.isPressed)
             transform.localPosition += new Vector3(0, 0, .05f);
 
-        if (Input.GetKey(KeyCode.M))
+        if (Keyboard.current.mKey.isPressed)
             transform.localPosition += new Vector3(0, 0, -.05f);
     }
 }
