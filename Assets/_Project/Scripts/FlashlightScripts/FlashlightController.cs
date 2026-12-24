@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace _Project.Scripts.FlashlightScripts 
 {
@@ -16,7 +17,7 @@ namespace _Project.Scripts.FlashlightScripts
 
         public void OnAndOffLight()
         {
-            if (Input.GetKeyDown(KeyCode.E)) 
+            if (Keyboard.current.eKey.wasPressedThisFrame) 
             {
                 switch (_isKeyPressONOrOFF) 
                 {

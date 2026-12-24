@@ -70,7 +70,7 @@ namespace _Project.Scripts
             BeginStartGameCoroutine().Forget();
         }
 
-        async UniTaskVoid BeginStartGameCoroutine() 
+        private async UniTaskVoid BeginStartGameCoroutine() 
         {
             try
             {

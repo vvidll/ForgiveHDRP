@@ -15,7 +15,7 @@ namespace _Project.Scripts.InteractScripts.ItemsInteractionForSurvivalScripts
 
         public void Interact()
         {
-            Debug.Log($"Interact with a {nameItem}"); // active toggle in a notepad and disable mission
+            //Debug.Log($"Interact with a {nameItem}"); // active toggle in a notepad and disable mission
             CommonInteractItem(toggleInNotepadForItemMission);
         }
 

@@ -4,12 +4,13 @@ using _Project.Scripts.CameraScripts;
 using _Project.Scripts.CarScripts;
 using _Project.Scripts.CheckpointsScripts;
 using _Project.Scripts.InteractScripts.CarInteractScripts;
+using _Project.Scripts.OdinSerializerSavesAndLoads;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using _Project.Scripts.OdinSerializerSavesAndLoads;
 
 namespace _Project.Scripts.PlayerScripts
 {
@@ -26,6 +27,7 @@ namespace _Project.Scripts.PlayerScripts
         [SerializeField] Camera mainCamera;
 
         [Header("Character Controller")]
+        //[SerializeField] Rigidbody rb;
         [SerializeField] CharacterController characterController;
 
         [Header("Cinemachine")]
@@ -47,8 +49,8 @@ namespace _Project.Scripts.PlayerScripts
         [Header("RigBuilder <<IK>> ")]
         [SerializeField] RigBuilder rigBuilder;
 
-        int RigDoorHandleTriggerForExitingCar = 5;
-        int RigDoorHandleTriggerForEnteringCar = 6;
+        //int RigDoorHandleTriggerForExitingCar = 5;
+        //int RigDoorHandleTriggerForEnteringCar = 6;
 
         [Header("Collider Left Door Car")]
         [SerializeField] SphereCollider sphereColliderLeftDoor;
@@ -62,7 +64,7 @@ namespace _Project.Scripts.PlayerScripts
 
         //[HideInInspector]
         public bool isInCar = false;
-        [HideInInspector]
+        //[HideInInspector]
         public int isHoldKeyF = 0; // false
         [HideInInspector]
         public int rigBuilderCount = 0;
@@ -80,7 +82,10 @@ namespace _Project.Scripts.PlayerScripts
         [Header("Main Window Missions")]
         [SerializeField] GameObject panelMissions;
 
-        Vector3 newRotationPlayer = new Vector3(0f, 180f, 0f);
+        [Header("Settings")]
+        [SerializeField] float speedExitingFromCar = .2f;
+
+        Vector3 newRotationPlayer = new Vector3(0f, 0f, 0f);
 
         Quaternion rotationZero = new Quaternion(0f, 0f, 0f, 0f);
 
@@ -103,13 +108,16 @@ namespace _Project.Scripts.PlayerScripts
                 // проблема во второй локации в том что игрок начинает движение по глобальным координатам,
                 // А должен по локальным!!!
 
-                characterController.Move(Vector3.right * .2f * Time.deltaTime);
+                //rb.Move(Vector3.right * .2f * Time.deltaTime, Quaternion.identity);
+                //characterController.Move(Vector3.right * .2f * Time.deltaTime);
+
+                transform.Translate(transform.right * speedExitingFromCar * Time.deltaTime, Space.Self);
 
                 //characterController.Move(new Vector3(pointForExit.localPosition.x, 0f, 0f) * .5f * Time.deltaTime);
 
             }
 
-            if (Input.GetKey(KeyCode.F) && imageInteractHold.fillAmount < 1 && imageInteractHold.gameObject.activeSelf == true
+            if (Keyboard.current.fKey.isPressed && imageInteractHold.fillAmount < 1 && imageInteractHold.gameObject.activeSelf == true
             && isHoldKeyF == 0)
             {
                 imageInteractHold.fillAmount += 0.4f * Time.deltaTime;
@@ -137,7 +145,7 @@ namespace _Project.Scripts.PlayerScripts
             }
         }
 
-        public void ExitingCar()
+        private void ExitingCar()
         {
             carCollider.isTrigger = true;
 
@@ -160,8 +168,6 @@ namespace _Project.Scripts.PlayerScripts
 
             //--------------
 
-            isInCar = false;
-
             cameraController.ResetCameraRotation();
 
             carDoorAnimator.SetBool("isOpenAndCloseDoor", true);
@@ -169,14 +175,14 @@ namespace _Project.Scripts.PlayerScripts
             playerAnimator.SetTrigger("isExitingCar");
 
             //interactionDoorCar.isParentCar = true;
-            isParentDinamicObjects = true; // set true (for odin serializer) choise him how parent object
+            //isParentDinamicObjects = true; // set true (for odin serializer) choise him how parent object
 
-            Debug.Log("isParentDinamicObjects: " + isParentDinamicObjects);
+            //Debug.Log("isParentDinamicObjects: " + isParentDinamicObjects);
 
             EndPlayAnimationExitingCarCoroutine().Forget();
         }
 
-        async UniTaskVoid EndPlayAnimationExitingCarCoroutine()
+        private async UniTaskVoid EndPlayAnimationExitingCarCoroutine()
         {
             try 
             { 
@@ -192,19 +198,20 @@ namespace _Project.Scripts.PlayerScripts
 
                 rigBuilder.layers[rigHeadIndex].active = true;
 
+                //await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy());
+                carCollider.isTrigger = false;
+
+                isInCar = false;
+
+                checkpointManager.checkpointsArray[0].SetActive(true); // exit from car in first location
+                checkpointManager.checkpointsArray[1].SetActive(true); // enter in shop
+
+                if (teleportCar.isSecondLocation == true)
+                    checkpointManager.checkpointsArray[3].SetActive(true); // exit from car in second location
+
                 cinemachineCamera.SetActive(true);
 
                 panelMissions.SetActive(true);
-
-                checkpointManager.checkpointsArray[0].SetActive(true); // exit from car in first location
-
-                if(teleportCar.isSecondLocation == true)
-                    checkpointManager.checkpointsArray[3].SetActive(true); // exit from car in second location
-
-                checkpointManager.checkpointsArray[1].SetActive(true); // enter in shop
-
-                await UniTask.Delay(2000, cancellationToken: this.GetCancellationTokenOnDestroy());
-                carCollider.isTrigger = false;
 
             }
             catch (Exception ex) { Debug.LogError(ex); }
@@ -226,12 +233,11 @@ namespace _Project.Scripts.PlayerScripts
             isStopPlayerForEventAnimation = false;
         }
 
-        public void StopPlayerEvent() 
+        public void StopPlayerEvent()
         {
             isMovePlayerForEventAnimation = false;
 
             isStopPlayerForEventAnimation = true;
         }
-
     }
 }

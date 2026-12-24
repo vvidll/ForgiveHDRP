@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace _Project.Scripts.InventoryScripts
 {
@@ -17,7 +18,7 @@ namespace _Project.Scripts.InventoryScripts
 
         public void OpenAndCloseNotepad()
         {
-            if (Input.GetKeyDown(KeyCode.Tab))
+            if (Keyboard.current.tabKey.wasPressedThisFrame)
             {
                 switch (keyPress)
                 {

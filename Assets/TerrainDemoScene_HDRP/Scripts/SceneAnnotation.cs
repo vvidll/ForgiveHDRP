@@ -127,6 +127,7 @@ public class SceneAnnotationEditor : Editor
         }
     }
 
+    [Obsolete]
     private static List<SceneAnnotation> GetSceneAnnotations()
     {
         var annotationList = new List<SceneAnnotation>(FindObjectsByType<SceneAnnotation>(FindObjectsSortMode.None));
@@ -166,7 +167,8 @@ public class SceneAnnotationEditor : Editor
         target.transform.rotation = targetTransform.rotation;
         view.AlignViewToObject(target.transform);
     }
-    
+
+    [Obsolete]
     static SceneAnnotationEditor()
     {
         if (!isLoaded)
@@ -177,6 +179,7 @@ public class SceneAnnotationEditor : Editor
         
     }
 
+    [Obsolete]
     static void AutoSelectFirstItem()
     {
         var annotationList = GetSceneAnnotations();

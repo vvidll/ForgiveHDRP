@@ -1,17 +1,21 @@
 using _Project.Scripts.InterfaceScripts;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace _Project.Scripts.PlayerScripts
 {
-    [RequireComponent(typeof(CharacterController))]
+    //[RequireComponent(typeof(CharacterController))]
     public class PlayerMovement : MonoBehaviour
     {
+        [SerializeField] InputAction moveAction;
+
         [SerializeField] CrouchController crouchController;
         [SerializeField] StaminaSliderController staminaSliderController;
         //[SerializeField] TerrainLayersController terrainLayersController;
         [SerializeField] DrivingPlayer drivingPlayer;
         [SerializeField] PlayerAnimation playerAnimation;
 
+        //[SerializeField] Rigidbody rb;
         [SerializeField] CharacterController characterController;
         //[SerializeField] float speedWalk = 2f;
         //[SerializeField] float speedRun = 5f;
@@ -30,30 +34,46 @@ namespace _Project.Scripts.PlayerScripts
 
         [HideInInspector]
         public bool isHasKeyboardInput = false; 
-        
+
         private void Awake()
         {
+            //rb = GetComponent<Rigidbody>();
             characterController = GetComponent<CharacterController>();
+        }
+
+        private void Start()
+        {
+            moveAction = InputSystem.actions.FindAction("Move");
+            moveAction.Enable();
         }
 
         private void Update()
         {
-            if(drivingPlayer.isInCar == false)
+            if (!drivingPlayer.isInCar) 
+            {
+                InputKeyboard();
                 CheckMovementWalkAndRun();
+
+                Movement();
+            }
+
         }
+
+        /*private void FixedUpdate()
+        {
+            Movement();
+        }*/
 
         public void CheckMovementWalkAndRun()
         {
-            InputKeyboard();
-
             if (crouchController.countPressKeyC == 0 && crouchController.crouchActive == false) // dont touch this
                 Walk();
                 
             IsKeyPressLeftShift = false;
 
-            if (Input.GetKey(KeyCode.W)) // here all working!!!
+            if (Keyboard.current.wKey.isPressed) // here all working!!!
             {
-                if (Input.GetKey(KeyCode.LeftShift)
+                if (Keyboard.current.leftShiftKey.isPressed
                     && IsKeyPressLeftShift == true
                     && crouchController.crouchActive == false
                     && staminaSliderController.endStamina == true
@@ -63,7 +83,7 @@ namespace _Project.Scripts.PlayerScripts
                     Walk();
                 }
 
-                else if (Input.GetKey(KeyCode.LeftShift)
+                else if (Keyboard.current.leftShiftKey.isPressed
                     && IsKeyPressLeftShift == false
                     && crouchController.crouchActive == false
                     && staminaSliderController.endStamina == false
@@ -73,7 +93,7 @@ namespace _Project.Scripts.PlayerScripts
                     Run();
                 }
 
-                else if (Input.GetKey(KeyCode.LeftShift)
+                else if (Keyboard.current.leftShiftKey.isPressed
                     && staminaSliderController.isHasAdrenaline == true)
                 {
                     RunAdrenaline();
@@ -81,31 +101,35 @@ namespace _Project.Scripts.PlayerScripts
 
             }
 
-            if (Input.GetKeyUp(KeyCode.LeftShift)) // is working!!!                                                
+            if (Keyboard.current.leftShiftKey.wasReleasedThisFrame) // is working!!!                                                
             {
                 IsKeyPressLeftShift = false; // Stop running
                 Walk();
             }
         }
 
-        void InputKeyboard()
+        private void InputKeyboard()
         {
+            Vector2 moveInput = moveAction.ReadValue<Vector2>();
+
             isHasKeyboardInput = true;
-            inputKeyboard = new Vector3(Input.GetAxisRaw("Horizontal"), 0f, Input.GetAxisRaw("Vertical")).normalized;
+            inputKeyboard = new Vector3(moveInput.x, 0f, moveInput.y).normalized;
+
+            MovePlayer = transform.TransformDirection(inputKeyboard.x, 0f, inputKeyboard.z);
         }
 
-        public void Walk()
+        private void Walk()
         {
-            Movement(currentSpeed, walkSpeed);
+            currentSpeed = walkSpeed;
 
             playerAnimation.ChangeAnimationWalk(inputKeyboard.z, inputKeyboard.x);
 
             staminaSliderController.IncreasedStaminaWalk();
         }
 
-        public void Run()
+        private void Run()
         {
-            Movement(currentSpeed, runSpeed);
+            currentSpeed = runSpeed;
 
             playerAnimation.ChangeAnimationRun(inputKeyboard.z);
 
@@ -113,19 +137,20 @@ namespace _Project.Scripts.PlayerScripts
 
         }
 
-        public void RunAdrenaline() 
+        private void RunAdrenaline() 
         {
-            Movement(currentSpeed, runAdrenalineSpeed);
+            currentSpeed = runAdrenalineSpeed;
 
             playerAnimation.ChangeAnimationAdrenaline();
 
         }
 
-        void Movement(float currentSpeed, float speedMovement) 
+        /// <summary>
+        /// Rigidbody Movement need call in FixedUpdate()
+        /// </summary>
+        private void Movement() 
         {
-            currentSpeed = speedMovement;
-
-            MovePlayer = transform.TransformDirection(inputKeyboard.x, 0f, inputKeyboard.z);
+            //rb.linearVelocity = new Vector3(MovePlayer.x, 0f, MovePlayer.z) * currentSpeed;
 
             characterController.Move(MovePlayer * currentSpeed * Time.deltaTime);
         }

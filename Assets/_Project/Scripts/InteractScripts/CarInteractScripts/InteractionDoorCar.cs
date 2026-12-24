@@ -41,16 +41,16 @@ namespace _Project.Scripts.InteractScripts.CarInteractScripts
         [Header("Child Object")]
         [SerializeField] Transform player;
 
-        int RigDoorHandleTriggerForExitingCar = 5;
-        int RigDoorHandleTriggerForEnteringCar = 6;
+        //int RigDoorHandleTriggerForExitingCar = 5;
+        //int RigDoorHandleTriggerForEnteringCar = 6;
 
         //[HideInInspector]
         //public bool isParentCar = true;
 
         private void Update()
         {
-            if (drivingPlayer.isInCar == true 
-                && showMissionsManager.isNeedCarCheck == false 
+            if (drivingPlayer.isInCar
+                && !showMissionsManager.isNeedCarCheck
                 && leftDoorObject.layer == LayerMask.NameToLayer("Interaction"))
                 leftDoorObject.layer = LayerMask.NameToLayer("Default");
 
@@ -58,9 +58,10 @@ namespace _Project.Scripts.InteractScripts.CarInteractScripts
 
         public void Interact()
         {
-            if (checkCompleteTasksNotepad.completeMissionItemsForSurvival == true 
-                && dialogueWithSaler.hasBoughtItemsInShop == true 
-                && drivingPlayer.isHoldKeyF == 1) 
+            if (checkCompleteTasksNotepad.completeMissionItemsForSurvival
+                && dialogueWithSaler.hasBoughtItemsInShop
+                //&& drivingPlayer.isHoldKeyF == 1
+                ) 
             {
                 Debug.Log("Interact with door the car");
 

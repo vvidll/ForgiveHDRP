@@ -1,7 +1,9 @@
 using UnityEngine;
+using System;
 
 public class TerrainTreeToggle : MonoBehaviour
 {
+    [Obsolete]
     private void OnEnable()
     {
         var terrains = FindObjectsByType<Terrain>(FindObjectsSortMode.None);
@@ -11,6 +13,7 @@ public class TerrainTreeToggle : MonoBehaviour
         }
     }
 
+    [Obsolete]
     private void OnDisable()
     {
         var terrains = FindObjectsByType<Terrain>(FindObjectsSortMode.None);

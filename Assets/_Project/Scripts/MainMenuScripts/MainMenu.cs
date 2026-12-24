@@ -1,6 +1,7 @@
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace _Project.Scripts.MainMenuScripts
@@ -55,15 +56,15 @@ namespace _Project.Scripts.MainMenuScripts
 
         private void Update()
         {
-            if (Input.GetKeyDown(KeyCode.Escape) && isPressEscInMainMenuForExitGame == true && isPressEscForReturnInMainMenu == false &&
+            if (Keyboard.current.escapeKey.wasPressedThisFrame && isPressEscInMainMenuForExitGame == true && isPressEscForReturnInMainMenu == false &&
                 settingsWindow.activeSelf == false && 
                 authorsWindow.activeSelf == false)
                 ExitGame();
 
-            if (Input.GetKey(KeyCode.H))
+            if (Keyboard.current.hKey.wasPressedThisFrame)
                 Settings();
 
-            if (Input.GetKeyDown(KeyCode.Escape))
+            if (Keyboard.current.escapeKey.wasPressedThisFrame)
             {
                 /*if (loadGameWindow.activeSelf == true)
                 {

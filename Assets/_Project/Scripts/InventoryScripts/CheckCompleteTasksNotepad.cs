@@ -15,7 +15,7 @@ namespace _Project.Scripts.InventoryScripts
         public bool completeMissionItemsForSurvival = false, completeMissionItemsForRepairCar = false;
 
         int maxAddItemsSurvival = 6;
-        int maxAddItemsRepairCar = 3;
+        //int maxAddItemsRepairCar = 3;
 
         public override void OnTick()
         {

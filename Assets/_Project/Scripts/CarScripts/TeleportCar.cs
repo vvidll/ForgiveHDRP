@@ -29,12 +29,13 @@ namespace _Project.Scripts.CarScripts
         [Header("References From Other Classes")]
         [SerializeField] InteractionDoorCar interactionDoorCar;
         [SerializeField] TransitionsController transitionsController;
+        [SerializeField] CarAnimation carAnimation;
 
-        [Header("Parent Object")]
-        [SerializeField] Transform parentCarObject;
+        //[Header("Parent Object")]
+        //[SerializeField] Transform parentCarObject;
 
-        [Header("Child Object")]
-        [SerializeField] Transform childPlayerObject;
+        //[Header("Child Object")]
+        //[SerializeField] Transform childPlayerObject;
 
         [Header("Rig Builder")]
         [SerializeField] RigBuilder rigBuilder;
@@ -61,7 +62,7 @@ namespace _Project.Scripts.CarScripts
 
             carTransform.position = pointTeleportCarForDriveToNextLocation.position;
 
-            childPlayerObject.SetParent(parentCarObject);
+            //childPlayerObject.SetParent(parentCarObject);
 
             playerTransform.position = pointTeleportPlayerInCar.position;
             playerTransform.rotation = playerRotationInCar;
@@ -91,32 +92,37 @@ namespace _Project.Scripts.CarScripts
 
             carTransform.position = pointTeleportCarInNextLocation.position;
 
-            childPlayerObject.SetParent(parentCarObject);
+            //childPlayerObject.SetParent(parentCarObject);
 
             EnableNewLocationCarAnimationDrivingCoroutine().Forget();
         }
 
         // в первой локе
-        async UniTaskVoid EnableOldLocationCarAnimationDrivingCoroutine() 
+        private async UniTaskVoid EnableOldLocationCarAnimationDrivingCoroutine() 
         {
             try 
             { 
                 await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy());
 
                 carAnimator.enabled = true;
+
+                carAnimation.isParkingEndFirstLocation = false;
+                //carAnimator.SetBool("isParkingEnd", carAnimation.isParkingEndFirstLocation);
+
                 carAnimator.SetTrigger("isDrivingToNewLocation");
             }
             catch (Exception ex) { Debug.LogError(ex); }
         }
 
         // во второй локе
-        async UniTaskVoid EnableNewLocationCarAnimationDrivingCoroutine()
+        private async UniTaskVoid EnableNewLocationCarAnimationDrivingCoroutine()
         {
             try 
             { 
                 await UniTask.Delay(1000, cancellationToken: this.GetCancellationTokenOnDestroy());
 
                 carAnimator.enabled = true;
+
                 carAnimator.SetTrigger("isDrivingToDirtRoad");
             }
             catch (Exception ex) { Debug.LogError(ex); }

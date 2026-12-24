@@ -120,15 +120,17 @@ namespace _Project.Scripts.MissionsScripts
         [Header("Layer Mask Object")]
         [SerializeField] GameObject leftDoorObject;
 
-
+        [HideInInspector]
+        public int indexCurrentMission = 0;
 
 
         public override void OnTick()
         {
             if (drivingPlayer.isInCar == false 
-                && isFindSuitableLocation == false 
+                //&& isFindSuitableLocation == false 
                 && choiseMissionSettings.isCurrentFirstMissionActive == false
-                && checkCompleteTasksNotepad.completeMissionItemsForSurvival == false) 
+                && checkCompleteTasksNotepad.completeMissionItemsForSurvival == false
+                && indexCurrentMission == 0) 
                 ShowMissionBuyItemsShopForSurvival();
 
             /*
@@ -146,6 +148,8 @@ namespace _Project.Scripts.MissionsScripts
 
         public void ShowMissionBuyItemsShopForSurvival() 
         {
+            indexCurrentMission = 0;
+
             windowMissionBuyItemsForSurvival.SetActive(true);
 
             itemsForCarRepair.SetActive(false);
@@ -154,6 +158,8 @@ namespace _Project.Scripts.MissionsScripts
 
         public void ShowMissionSitInCar() 
         {
+            indexCurrentMission = 1;
+
             if (leftDoorObject.layer == LayerMask.NameToLayer("Default"))
                 leftDoorObject.layer = LayerMask.NameToLayer("Interaction");
 
@@ -165,6 +171,8 @@ namespace _Project.Scripts.MissionsScripts
 
         public void ShowMissionFindSuitableLocation() 
         {
+            indexCurrentMission = 2;
+
             isFindSuitableLocation = true;
 
             windowMissionSitInCar.SetActive(false);
@@ -178,6 +186,8 @@ namespace _Project.Scripts.MissionsScripts
 
         public void ShowMissionSetUpBonfire() 
         {
+            indexCurrentMission = 3;
+
             windowMissionFindSuitableLocation.SetActive(false);
             markerSuitableLocationOnCompass.SetActive(false);
 
@@ -187,6 +197,8 @@ namespace _Project.Scripts.MissionsScripts
 
         public void ShowMissionPlaceTent() 
         {
+            indexCurrentMission = 4;
+
             windowMissionSetUpBonfire.SetActive(false);
             btnSetUpBonfire.gameObject.SetActive(false);
 
@@ -196,6 +208,8 @@ namespace _Project.Scripts.MissionsScripts
 
         public void ShowMissionPrepareFood() 
         {
+            indexCurrentMission = 5;
+
             windowMissionPlaceTent.SetActive(false);
             btnPlaceTent.gameObject.SetActive(false);
 
@@ -208,6 +222,8 @@ namespace _Project.Scripts.MissionsScripts
 
         public void ShowMissionPutSleepingBag() 
         {
+            indexCurrentMission = 6;
+
             windowMissionPrepareFood.SetActive(false);
             cannedFoodItem.SetActive(false);
             canOpenerItem.SetActive(false);
@@ -218,6 +234,8 @@ namespace _Project.Scripts.MissionsScripts
 
         public void ShowMissionGoSleep() 
         {
+            indexCurrentMission = 7;
+
             windowMissionPutSleepingBag.SetActive(false);
             btnPutSleepingBag.gameObject.SetActive(false);
 
@@ -226,6 +244,8 @@ namespace _Project.Scripts.MissionsScripts
 
         public void ShowMissionCheckCar() 
         {
+            indexCurrentMission = 8;
+
             windowMissionGoSleep.SetActive(false);
 
             windowMissionCheckCar.SetActive(true);
@@ -238,6 +258,8 @@ namespace _Project.Scripts.MissionsScripts
 
         public void ShowMissionFindItemsForCarRepair() 
         {
+            indexCurrentMission = 9;
+
             windowMissionCheckCar.SetActive(false);
             markerCarOnCompass.SetActive(false);
 

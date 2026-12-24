@@ -1,4 +1,4 @@
-using _Project.Scripts.TextScripts;
+using _Project.Scripts.InventoryScripts;
 using DialogueEditor;
 using TMPro;
 using UnityEngine;
@@ -11,14 +11,14 @@ namespace _Project.Scripts.InteractScripts
         [Header("Dialogue")]
 
         [SerializeField] NPCConversation npcConversation;
-
+        [SerializeField] CheckCompleteTasksNotepad checkCompleteTasksNotepad;
         //[SerializeField] TypingText typingText;
-        
+
         [SerializeField] TMP_Text tmpTextTalkWithSaler;
 
         [SerializeField] DisableAndEnableMovementAndCursorController disableAndEnableMovementAndCursorController;
 
-        public int countStartDialogue = 0;
+        private int nodeId = 13;
 
         private void Awake()
         {
@@ -35,9 +35,7 @@ namespace _Project.Scripts.InteractScripts
 
             disableAndEnableMovementAndCursorController.isDialogueWithSalerActive = true;
 
-            ChangeLayerInteractionToDefault();
-
-            Debug.Log("Interact with seller");
+            //Debug.Log("Interact with seller");
         }
 
         public void Description() 
@@ -46,11 +44,7 @@ namespace _Project.Scripts.InteractScripts
             //return tmpTextTalkWithSaler.text;
         }
 
-        void ChangeLayerInteractionToDefault() 
-        {
-            if (this.gameObject.layer == LayerMask.NameToLayer("Interaction"))
-                this.gameObject.layer = LayerMask.NameToLayer("Default");
-        }
+
     }
 }
 

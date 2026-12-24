@@ -1,6 +1,7 @@
 using _Project.Scripts.PlayerScripts;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 namespace _Project.Scripts.InterfaceScripts 
@@ -64,14 +65,14 @@ namespace _Project.Scripts.InterfaceScripts
 
             // пример как должно быть -------------
 
-            if (Input.GetKeyDown(KeyCode.UpArrow) /*isHasAdrenaline == true*/) 
+            if (Keyboard.current.upArrowKey.wasPressedThisFrame /*isHasAdrenaline == true*/) 
             {
                 fillSlider.DOColor(Color.red, 1f);
 
                 isHasAdrenaline = true;
             }
 
-            if (Input.GetKeyDown(KeyCode.DownArrow))
+            if (Keyboard.current.downArrowKey.wasPressedThisFrame)
             {
                 fillSlider.DOColor(Color.white, 1f);
 

@@ -9,10 +9,10 @@ namespace _Project.Scripts.CameraScripts
         public const string SensivitySliderValueKey = "sensivity_slider_value_settings";
         public const string SensivitySettingsKey = "sensivity_settings";
 
-        [SerializeField] public float currentSensivity = 500f;
+        [SerializeField] public float currentSensivity = 10f;
 
-        float minSensivity = 100f;
-        float maxSensivity = 1000f;
+        float minSensivity = 1f;
+        float maxSensivity = 10f;
 
         [SerializeField] Slider sliderSensivity;
 

@@ -4,6 +4,7 @@ using _Project.Scripts.AI;
 using _Project.Scripts.MissionsScripts;
 using _Project.Scripts.PlacedItemsScripts;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace _Project.Scripts.ProjectSettingsScripts
 {
@@ -34,7 +35,7 @@ namespace _Project.Scripts.ProjectSettingsScripts
 
         private void Awake()
         {
-            panelMissions.SetActive(true);
+            panelMissions.SetActive(false);
         }
 
         void Update()
@@ -44,7 +45,7 @@ namespace _Project.Scripts.ProjectSettingsScripts
 
         public void ChoiseMission()
         {
-            if (Input.GetKeyDown(KeyCode.PageUp))
+            if (Keyboard.current.pageUpKey.wasPressedThisFrame)
             {
                 isCurrentFirstMissionActive = true;
 
