@@ -54,6 +54,8 @@ namespace DialogueEditor
         /// <summary> The name of the NPC who is speaking. </summary>
         public string Name;
 
+        public int ID;
+
         /// <summary> Should this speech node go onto the next one automatically? </summary>
         public bool AutomaticallyAdvance;
 

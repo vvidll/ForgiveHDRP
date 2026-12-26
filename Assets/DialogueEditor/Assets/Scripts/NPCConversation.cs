@@ -385,6 +385,7 @@ namespace DialogueEditor
         private SpeechNode CreateSpeechNode(EditableSpeechNode editableNode)
         {
             SpeechNode speech = new SpeechNode();
+            speech.ID = editableNode.ID;
             speech.Name = editableNode.Name;
             speech.Text = editableNode.Text;
             speech.AutomaticallyAdvance = editableNode.AdvanceDialogueAutomatically;

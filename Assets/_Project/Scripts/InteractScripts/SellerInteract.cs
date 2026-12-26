@@ -12,37 +12,33 @@ namespace _Project.Scripts.InteractScripts
 
         [SerializeField] NPCConversation npcConversation;
         [SerializeField] CheckCompleteTasksNotepad checkCompleteTasksNotepad;
-        //[SerializeField] TypingText typingText;
 
         [SerializeField] TMP_Text tmpTextTalkWithSaler;
 
         [SerializeField] DisableAndEnableMovementAndCursorController disableAndEnableMovementAndCursorController;
 
-        private int nodeId = 13;
-
-        private void Awake()
-        {
-            //if (PlayerPrefs.HasKey(CommonDialogueWithSeller.CurrentDialogueIndexKey))
-              //  DialogueWithSeller.currentDialogueIndex = CommonDialogueWithSeller.LoadCurrentDialogue(DialogueWithSeller.currentDialogueIndex);
-        }
+        [HideInInspector]
+        public int dialogueCountStart = 0;
 
         public void Interact()
         {
-            // Dialogue system
-            //dialogue.StartDialogue();
+            if (dialogueCountStart == 0)
+            {
+                ConversationManager.Instance.StartConversation(npcConversation);
 
-            ConversationManager.Instance.StartConversation(npcConversation);
+                dialogueCountStart = 1;
+            }
+
+            else if (dialogueCountStart == 2)
+            {
+                ConversationManager.Instance.StartConversationFromNode(npcConversation, 13);
+            }
 
             disableAndEnableMovementAndCursorController.isDialogueWithSalerActive = true;
-
-            //Debug.Log("Interact with seller");
         }
 
-        public void Description() 
-        {
-            tmpTextTalkWithSaler.text = "Talk with seller";
-            //return tmpTextTalkWithSaler.text;
-        }
+        public void Description() => tmpTextTalkWithSaler.text = "Talk with seller";
+        
 
 
     }

@@ -134892,10 +134892,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SalerInteract
   npcConversation: {fileID: 9073766142481002336}
-  dialogueEditorManager: {fileID: 9073766142481002335}
+  checkCompleteTasksNotepad: {fileID: 8124028324042888989}
   tmpTextTalkWithSaler: {fileID: 81262074}
   disableAndEnableMovementAndCursorController: {fileID: 221523065}
-  countStartDialogue: 0
+  dialogueCountStart: 0
 --- !u!4 &5871079291632585564
 Transform:
   m_ObjectHideFlags: 0
@@ -140477,6 +140477,7 @@ MonoBehaviour:
   - {fileID: 9103580114089589689}
   - {fileID: 4733204563371192761}
   showMissionsManager: {fileID: 223652263}
+  sellerInteract: {fileID: 5866666020548906984}
   missions:
   - {fileID: 1910891679}
   - {fileID: 1569624397}
@@ -172470,13 +172471,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f3610055da26e204083c2e3a6b1a6612, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DialogueEditorManager
-  npcConversation: {fileID: 9073766142481002336}
   skipDialogueText: {fileID: 710936299}
   checkCompleteTasksNotepad: {fileID: 8124028324042888989}
   checkpointManager: {fileID: 9073766142481002328}
   disableAndEnableMovementAndCursorController: {fileID: 221523065}
   showMissionsManager: {fileID: 223652263}
   sellerObject: {fileID: 919132148372442917}
+  sellerInteract: {fileID: 5866666020548906984}
   fastSpeedScroll: 0.00001
   normalSpeedScroll: 1
   hasBoughtItemsInShop: 0

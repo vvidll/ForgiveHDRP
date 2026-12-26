@@ -22,6 +22,7 @@ namespace _Project.Scripts.InventoryScripts
             CheckTogglesItemsForSurvival();
         }
 
+
         public void CheckTogglesItemsForSurvival()
         {
 

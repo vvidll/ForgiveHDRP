@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using _Project.Scripts.InteractScripts;
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
@@ -77,6 +78,9 @@ namespace DialogueEditor
         private SpeechNode m_currentSpeech;
         private OptionNode m_selectedOption;
 
+        private SpeechNode m_currentNode;
+        private int m_currentIndex;
+
         // Selection options
         private List<UIConversationButton> m_uiOptions;
         private int m_currentSelectedIndex;
@@ -149,17 +153,75 @@ namespace DialogueEditor
                 OnConversationStarted.Invoke();
 
             TurnOnUI();
+
             m_currentSpeech = m_conversation.Root;
+            m_currentNode = m_currentSpeech;
+            m_currentIndex = m_currentSpeech.ID;
+            conversation.CurrentIDCounter = m_currentIndex;
+
             SetState(eState.TransitioningDialogueBoxOn);
         }
 
         public void EndConversation()
         {
+            m_currentNode = m_currentSpeech;
+            m_currentIndex = m_currentSpeech.ID;
+
             SetState(eState.TransitioningDialogueOff);
 
             if (OnConversationEnded != null)
                 OnConversationEnded.Invoke();
         }
+        public void StartConversationFromNode(NPCConversation conversation, int startNodeID)
+        {
+            m_conversation = conversation.Deserialize();
+            if (OnConversationStarted != null)
+                OnConversationStarted.Invoke();
+
+            TurnOnUI();
+
+            SpeechNode target = FindSpeechNodeByID(m_conversation.Root, startNodeID);
+            if (target == null)
+            {
+                LogWarning($"SpeechNode с ID {startNodeID} не найден. Запуск с Root.");
+                target = m_conversation.Root;
+            }
+
+            m_currentSpeech = target;
+            m_currentNode = target;
+            m_currentIndex = target.ID;
+
+            SetState(eState.TransitioningDialogueBoxOn);
+        }
+
+        private SpeechNode FindSpeechNodeByID(SpeechNode node, int targetID)
+        {
+            if (node == null) return null;
+            if (node.ID == targetID) return node;
+
+            foreach (Connection conn in node.Connections)
+            {
+                if (conn is SpeechConnection sc)
+                {
+                    SpeechNode found = FindSpeechNodeByID(sc.SpeechNode, targetID);
+                    if (found != null) return found;
+                }
+                else if (conn is OptionConnection oc)
+                {
+                    // OptionNode -> его Connections -> SpeechConnection
+                    foreach (Connection optConn in oc.OptionNode.Connections)
+                    {
+                        if (optConn is SpeechConnection optSc)
+                        {
+                            SpeechNode found = FindSpeechNodeByID(optSc.SpeechNode, targetID);
+                            if (found != null) return found;
+                        }
+                    }
+                }
+            }
+            return null;
+        }
+
 
         public void SelectNextOption()
         {
