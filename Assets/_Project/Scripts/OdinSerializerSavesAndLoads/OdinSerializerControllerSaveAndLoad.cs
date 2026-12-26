@@ -45,6 +45,7 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
         [SerializeField] CheckCompleteTasksNotepad checkCompleteTasksNotepad;
         [SerializeField] CommonInteractionItems[] commonEnabledInteractionItems; // array enabled items
         [SerializeField] ShowMissionsManager showMissionsManager;
+        [SerializeField] SellerInteract sellerInteract;
 
         [Header("Missions")]
         [SerializeField] GameObject[] missions;
@@ -146,6 +147,9 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
             this.transform.localPosition = saveDataPlayer.playerPosition;
             this.transform.localRotation = saveDataPlayer.playerRotation;
 
+            CounterAddItemsController.countAddSurvivalItems = saveDataPlayer.countAddSurvivalItems;
+            CounterAddItemsController.countAddRepairCarItems = saveDataPlayer.countAddRepairCarItems;
+
             dialogueWithSaler.hasBoughtItemsInShop = saveDataPlayer.hasBoughtItemsInShop;
             Debug.Log("hasBoughtItemsInShop: " + dialogueWithSaler.hasBoughtItemsInShop);
 
@@ -158,7 +162,9 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
             {
                 foreach (CommonInteractionItems interactionItems in commonEnabledInteractionItems)
                     interactionItems.gameObject.SetActive(false);
-            }    
+            }
+
+            sellerInteract.dialogueCountStart = saveDataPlayer.dialogueNumberCount;
 
             teleportCar.isSecondLocation = saveDataPlayer.isSecondLocation;
 
@@ -211,11 +217,17 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
 
             // for player(child object) set under Empty Object(parent) 
             //if (drivingPlayer.isParentDinamicObjects == true)
-              //  SaveParent(drivingPlayer.isParentDinamicObjects, saveDataPlayer);
+            //  SaveParent(drivingPlayer.isParentDinamicObjects, saveDataPlayer);
+
+            saveDataPlayer.countAddSurvivalItems = CounterAddItemsController.countAddSurvivalItems;
+            saveDataPlayer.countAddRepairCarItems = CounterAddItemsController.countAddRepairCarItems;
 
             saveDataPlayer.hasBoughtItemsInShop = dialogueWithSaler.hasBoughtItemsInShop;
 
             saveDataPlayer.completeMissionItemsForSurvival = checkCompleteTasksNotepad.completeMissionItemsForSurvival;
+
+            saveDataPlayer.dialogueNumberCount = sellerInteract.dialogueCountStart;
+
             //saveDataPlayer.isChangeLayerSeller = dialogueWithSaler.isChangeLayerSeller;
 
             saveDataPlayer.isSecondLocation = teleportCar.isSecondLocation;
@@ -338,7 +350,12 @@ public class SaveDataPlayer
 
     public bool completeMissionItemsForSurvival;
 
+    public int countAddSurvivalItems;
+    public int countAddRepairCarItems;
+
     public int indexCurrentMission;
+
+    public int dialogueNumberCount;
 
     //public bool isChangeLayerSeller;
 

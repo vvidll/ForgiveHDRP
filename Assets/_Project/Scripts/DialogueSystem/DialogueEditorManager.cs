@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using _Project.Scripts;
 using _Project.Scripts.CheckpointsScripts;
+using _Project.Scripts.InteractScripts;
 using _Project.Scripts.InventoryScripts;
 using _Project.Scripts.MissionsScripts;
 using DialogueEditor;
@@ -20,6 +21,7 @@ public class DialogueEditorManager : MonoBehaviour
     [SerializeField] DisableAndEnableMovementAndCursorController disableAndEnableMovementAndCursorController;
     [SerializeField] ShowMissionsManager showMissionsManager;
     [SerializeField] GameObject sellerObject;
+    [SerializeField] SellerInteract sellerInteract;
 
     [Header("SETTINGS")]
     [SerializeField] float fastSpeedScroll = .0001f;
@@ -32,14 +34,18 @@ public class DialogueEditorManager : MonoBehaviour
 
     private void Update()
     {
-        ChangeLayerDefaultToInteraction();
+        StartChangeLayerDefaultToInteraction();
+
+        EndAfterDialogueChangeLayerDefaultToInteraction();
 
         if (ConversationManager.Instance.IsConversationActive)
         {
-            ChangeLayerInteractionToDefault();
+            InDialogueChangeLayerInteractionToDefault();
 
             disableAndEnableMovementAndCursorController.DisableMovementAndShowCursor();
             ChangeSpeedScroll();
+
+            CheckCompleteMission();
 
             if (!isStoppingDialogue && HasEndButton())
             {
@@ -99,18 +105,40 @@ public class DialogueEditorManager : MonoBehaviour
 
     }
 
-    private void ChangeLayerDefaultToInteraction()
+    private void CheckCompleteMission() 
     {
-        if (sellerObject.layer == LayerMask.NameToLayer("Default") && checkCompleteTasksNotepad.completeMissionItemsForSurvival)
+        if (checkCompleteTasksNotepad.completeMissionItemsForSurvival)
+        {
+            sellerInteract.dialogueCountStart = 3;
+            //isStoppingDialogue = false;
+        }
+
+        else
+            sellerInteract.dialogueCountStart = 2;
+
+    }
+
+    private void StartChangeLayerDefaultToInteraction()
+    {
+        if (sellerObject.layer == LayerMask.NameToLayer("Default") && 
+            checkCompleteTasksNotepad.completeMissionItemsForSurvival)
         {
             sellerObject.layer = LayerMask.NameToLayer("Interaction");
         }
     }
 
-    private void ChangeLayerInteractionToDefault()
+    private void InDialogueChangeLayerInteractionToDefault()
     {
         if (sellerObject.gameObject.layer == LayerMask.NameToLayer("Interaction"))
             sellerObject.gameObject.layer = LayerMask.NameToLayer("Default");
+    }
+
+    private void EndAfterDialogueChangeLayerDefaultToInteraction() 
+    {
+        if (sellerInteract.dialogueCountStart == 3
+            && checkCompleteTasksNotepad.completeMissionItemsForSurvival
+            && sellerObject.gameObject.layer == LayerMask.NameToLayer("Interaction"))
+                sellerObject.gameObject.layer = LayerMask.NameToLayer("Default");
     }
 
     /// <summary>
