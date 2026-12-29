@@ -22,8 +22,8 @@ namespace _Project.Scripts.MissionsScripts
         [SerializeField] BuildingManager buildingManagerTent;
 
         [Header("Notepad")]
-        [SerializeField] GameObject itemsForCarRepair;
-        [SerializeField] GameObject itemsForSurvivalInNight;
+        [SerializeField] public GameObject itemsForCarRepair;
+        [SerializeField] public GameObject itemsForSurvivalInNight;
 
 
         // -- Mission For Buy Items For Survival --
@@ -44,7 +44,7 @@ namespace _Project.Scripts.MissionsScripts
         // -- Mission Find Suitable Location --
         [Header("Window Mission Find Suitable Location----------------------------------")]
         [SerializeField] GameObject windowMissionFindSuitableLocation;
-        [SerializeField] GameObject markerSuitableLocationOnCompass;
+        [SerializeField] public GameObject markerSuitableLocationOnCompass;
 
         // --------------------------------
 
@@ -92,7 +92,7 @@ namespace _Project.Scripts.MissionsScripts
         // -- Mission Check the Car --
         [Header("Window Mission Check the Car----------------------------------")]
         [SerializeField] GameObject windowMissionCheckCar;
-        [SerializeField] GameObject markerCarOnCompass;
+        [SerializeField] public GameObject markerCarOnCompass;
         [SerializeField] GameObject triggerCarCheck;
 
         // --------------------------------
@@ -102,7 +102,7 @@ namespace _Project.Scripts.MissionsScripts
         [Header("Window Find Items For Repair Car----------------------------------")]
         [SerializeField] GameObject windowMissionFindItemsRepairCar;
 
-        [SerializeField] GameObject[] markersItemsForRepairCar;
+        [SerializeField] public GameObject[] markersItemsForRepairCar;
 
         // --------------------------------
 
@@ -112,7 +112,7 @@ namespace _Project.Scripts.MissionsScripts
         public bool isNeedCarCheck = false;
         [HideInInspector]
         public bool isFindSuitableLocation = false;
-
+        [HideInInspector]
         public bool isFindItemsForCarRepair = false;
 
         [SerializeField] CheckpointManager checkpointManager;

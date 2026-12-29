@@ -24,7 +24,7 @@ public class BuildingManager : MonoBehaviour
         ChangeRotateModelY();
         ChangePositionModelZ();
 
-        if (buildingPlaceCollisions.isGroundedForPlaceBuildings == true && Input.GetMouseButtonDown(0))
+        if (buildingPlaceCollisions.isGroundedForPlaceBuildings && Mouse.current.leftButton.wasPressedThisFrame)
         {
             currentObject.SetParent(parentObjectTerrain);
             buildingPlace.SetActive(false);

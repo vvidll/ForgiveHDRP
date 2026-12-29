@@ -19,15 +19,10 @@ public class BuildingPlaceCollision : MonoBehaviour
         isGroundedForPlaceBuildings = Physics.Raycast(transform.position, -Vector3.up, .1f, groundLayerMask);
 
         if (isGroundedForPlaceBuildings)
-        {
-            Debug.Log("collision enter!");
             placeMaterial.color = colorGreen;
-        }
 
         else 
-        {
-            Debug.Log("collision exit!");
             placeMaterial.color = colorRed;
-        }
+        
     }
 }
