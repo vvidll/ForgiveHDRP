@@ -9,7 +9,7 @@ namespace _Project.Scripts.InteractScripts.ItemsInteractionForSurvivalScripts
     {
         [SerializeField] string nameItem;
 
-        [SerializeField] Toggle toggleInNotepadForItemMission;
+        [SerializeField] public Toggle toggleInNotepadForItemMission;
     
         [SerializeField] TMP_Text tmpTextTakeItem;
 

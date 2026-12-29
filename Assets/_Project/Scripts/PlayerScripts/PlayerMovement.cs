@@ -4,7 +4,7 @@ using UnityEngine.InputSystem;
 
 namespace _Project.Scripts.PlayerScripts
 {
-    //[RequireComponent(typeof(CharacterController))]
+    [RequireComponent(typeof(CharacterController))]
     public class PlayerMovement : MonoBehaviour
     {
         [SerializeField] InputAction moveAction;
@@ -15,12 +15,9 @@ namespace _Project.Scripts.PlayerScripts
         [SerializeField] DrivingPlayer drivingPlayer;
         [SerializeField] PlayerAnimation playerAnimation;
 
-        //[SerializeField] Rigidbody rb;
         [SerializeField] CharacterController characterController;
-        //[SerializeField] float speedWalk = 2f;
-        //[SerializeField] float speedRun = 5f;
 
-        public float walkSpeed = 2f, runSpeed = 5f, runAdrenalineSpeed = 7f;
+        public float walkSpeed = 3f, runSpeed = 6f, runAdrenalineSpeed = 8f;
         public float currentSpeed = 0;
 
         [HideInInspector]
@@ -37,7 +34,6 @@ namespace _Project.Scripts.PlayerScripts
 
         private void Awake()
         {
-            //rb = GetComponent<Rigidbody>();
             characterController = GetComponent<CharacterController>();
         }
 
@@ -49,7 +45,9 @@ namespace _Project.Scripts.PlayerScripts
 
         private void Update()
         {
-            if (!drivingPlayer.isInCar) 
+            if (!drivingPlayer.isInCar 
+                && crouchController.countPressKeyC == 0 
+                && !crouchController.crouchActive) 
             {
                 InputKeyboard();
                 CheckMovementWalkAndRun();
@@ -59,56 +57,51 @@ namespace _Project.Scripts.PlayerScripts
 
         }
 
-        /*private void FixedUpdate()
-        {
-            Movement();
-        }*/
-
         public void CheckMovementWalkAndRun()
         {
-            if (crouchController.countPressKeyC == 0 && crouchController.crouchActive == false) // dont touch this
+            if (crouchController.countPressKeyC == 0 && !crouchController.crouchActive)
                 Walk();
                 
             IsKeyPressLeftShift = false;
 
-            if (Keyboard.current.wKey.isPressed) // here all working!!!
+            if (Keyboard.current.wKey.isPressed)
             {
                 if (Keyboard.current.leftShiftKey.isPressed
-                    && IsKeyPressLeftShift == true
-                    && crouchController.crouchActive == false
-                    && staminaSliderController.endStamina == true
-                    && staminaSliderController.isHasAdrenaline == false)
+                    && IsKeyPressLeftShift
+                    && !crouchController.crouchActive
+                    && staminaSliderController.endStamina
+                    && !staminaSliderController.isHasAdrenaline)
                 {
                     IsKeyPressLeftShift = false;
                     Walk();
                 }
 
                 else if (Keyboard.current.leftShiftKey.isPressed
-                    && IsKeyPressLeftShift == false
-                    && crouchController.crouchActive == false
-                    && staminaSliderController.endStamina == false
-                    && staminaSliderController.isHasAdrenaline == false)
+                    && !IsKeyPressLeftShift
+                    && !crouchController.crouchActive
+                    && !staminaSliderController.endStamina
+                    && !staminaSliderController.isHasAdrenaline)
                 {
                     IsKeyPressLeftShift = true;
                     Run();
                 }
 
                 else if (Keyboard.current.leftShiftKey.isPressed
-                    && staminaSliderController.isHasAdrenaline == true)
+                    && staminaSliderController.isHasAdrenaline)
                 {
                     RunAdrenaline();
                 }
 
             }
 
-            if (Keyboard.current.leftShiftKey.wasReleasedThisFrame) // is working!!!                                                
+            if (Keyboard.current.leftShiftKey.wasReleasedThisFrame)                                              
             {
-                IsKeyPressLeftShift = false; // Stop running
+                IsKeyPressLeftShift = false;
                 Walk();
             }
         }
 
-        private void InputKeyboard()
+        public void InputKeyboard()
         {
             Vector2 moveInput = moveAction.ReadValue<Vector2>();
 
@@ -150,8 +143,6 @@ namespace _Project.Scripts.PlayerScripts
         /// </summary>
         private void Movement() 
         {
-            //rb.linearVelocity = new Vector3(MovePlayer.x, 0f, MovePlayer.z) * currentSpeed;
-
             characterController.Move(MovePlayer * currentSpeed * Time.deltaTime);
         }
 

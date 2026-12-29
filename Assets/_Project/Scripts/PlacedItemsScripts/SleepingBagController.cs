@@ -33,7 +33,7 @@ namespace _Project.Scripts.PlacedItemsScripts
 
             // on this when need
             //audioCarController.ActivateAudio();
-            Debug.LogError("Audio is not active!");
+            Debug.Log("Audio is not active!");
 
             brokenCar.SetActive(true);
             normalCar.SetActive(false);
