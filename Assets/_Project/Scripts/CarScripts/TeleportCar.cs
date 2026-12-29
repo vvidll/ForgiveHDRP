@@ -44,10 +44,10 @@ namespace _Project.Scripts.CarScripts
         [SerializeField] GameObject borderLocation;
 
         [Header("Old(First) Location")]
-        [SerializeField] GameObject firstLocation;
+        [SerializeField] public GameObject firstLocation;
 
         [Header("New(Second) Location")]
-        [SerializeField] GameObject secondLocation;
+        [SerializeField] public GameObject secondLocation;
 
         [HideInInspector]
         public bool isSecondLocation = false;
@@ -76,7 +76,7 @@ namespace _Project.Scripts.CarScripts
 
             EnableOldLocationCarAnimationDrivingCoroutine().Forget();
 
-            Debug.Log("teleport complete");
+            //Debug.Log("teleport complete");
 
         }
 

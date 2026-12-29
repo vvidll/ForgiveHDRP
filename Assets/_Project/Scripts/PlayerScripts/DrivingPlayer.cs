@@ -14,7 +14,7 @@ using UnityEngine.UI;
 
 namespace _Project.Scripts.PlayerScripts
 {
-    public class DrivingPlayer : MonoBehaviour
+    public class DrivingPlayer : MonoCache
     {
         public const string HoldKeyF = "hold_key_f";
         public const string RigBuilderListCountKey = "rig_builder_list_count";
@@ -55,16 +55,9 @@ namespace _Project.Scripts.PlayerScripts
         [Header("Collider Left Door Car")]
         [SerializeField] SphereCollider sphereColliderLeftDoor;
 
-
-        [Header("Parent Object")]
-        public Transform parentObject;
-
-        [Header("Child Object")]
-        [SerializeField] Transform player;
-
-        //[HideInInspector]
+        [HideInInspector]
         public bool isInCar = false;
-        //[HideInInspector]
+        [HideInInspector]
         public int isHoldKeyF = 0; // false
         [HideInInspector]
         public int rigBuilderCount = 0;
@@ -77,6 +70,13 @@ namespace _Project.Scripts.PlayerScripts
         [SerializeField] CameraController cameraController;
         [SerializeField] CheckpointManager checkpointManager;
         [SerializeField] TeleportCar teleportCar;
+        [SerializeField] CarAnimation carAnimation;
+
+        [Header("Parent Object")]
+        public Transform parentObject;
+
+        [Header("Child Object")]
+        [SerializeField] Transform player;
 
 
         [Header("Main Window Missions")]
@@ -100,10 +100,16 @@ namespace _Project.Scripts.PlayerScripts
             imageInteractHold.gameObject.SetActive(false);
         }
 
-        private void Update()
+        public override void OnTick()
         {
-            if (isMovePlayerForEventAnimation == true
-                && isStopPlayerForEventAnimation == false)
+            if (carAnimation.isParkingEndSecondLocation && !isParentDinamicObjects)
+            {
+                player.SetParent(parentObject);
+                isParentDinamicObjects = true;
+            }
+
+            if (isMovePlayerForEventAnimation
+                && !isStopPlayerForEventAnimation)
             {
                 // проблема во второй локации в том что игрок начинает движение по глобальным координатам,
                 // А должен по локальным!!!
@@ -117,7 +123,7 @@ namespace _Project.Scripts.PlayerScripts
 
             }
 
-            if (Keyboard.current.fKey.isPressed && imageInteractHold.fillAmount < 1 && imageInteractHold.gameObject.activeSelf == true
+            if (Keyboard.current.fKey.isPressed && imageInteractHold.fillAmount < 1 && imageInteractHold.gameObject.activeSelf
             && isHoldKeyF == 0)
             {
                 imageInteractHold.fillAmount += 0.4f * Time.deltaTime;
@@ -137,7 +143,7 @@ namespace _Project.Scripts.PlayerScripts
 
             }
 
-            else if (imageInteractHold.fillAmount < 1 && imageInteractHold.gameObject.activeSelf == true)
+            else if (imageInteractHold.fillAmount < 1 && imageInteractHold.gameObject.activeSelf)
             {
                 imageInteractHold.fillAmount -= 0.2f * Time.deltaTime;
 
@@ -203,10 +209,13 @@ namespace _Project.Scripts.PlayerScripts
 
                 isInCar = false;
 
-                checkpointManager.checkpointsArray[0].SetActive(true); // exit from car in first location
-                checkpointManager.checkpointsArray[1].SetActive(true); // enter in shop
+                if (!teleportCar.isSecondLocation)
+                {
+                    checkpointManager.checkpointsArray[0].SetActive(true); // exit from car in first location
+                    checkpointManager.checkpointsArray[1].SetActive(true); // enter in shop
+                }
 
-                if (teleportCar.isSecondLocation == true)
+                else
                     checkpointManager.checkpointsArray[3].SetActive(true); // exit from car in second location
 
                 cinemachineCamera.SetActive(true);

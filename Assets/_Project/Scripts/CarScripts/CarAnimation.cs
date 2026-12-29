@@ -32,7 +32,7 @@ namespace _Project.Scripts.CarScripts
 
 
 
-            Debug.Log("image active!");
+            //Debug.Log("image active!");
             drivingPlayer.imageInteractHold.gameObject.SetActive(true);
         }
 
