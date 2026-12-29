@@ -9,7 +9,7 @@ namespace _Project.Scripts.InteractScripts.ItemInteractionForCarRepairScripts
     {
         [SerializeField] string nameItemRepair;
 
-        [SerializeField] public Toggle toggleInNotepadItemRepairCarMission;
+        [SerializeField] Toggle toggleInNotepadItemRepairCarMission;
 
         [SerializeField] TMP_Text tmpTextTakeItem;
     

@@ -3,8 +3,6 @@ using System.IO;
 using _Project.Scripts.CarScripts;
 using _Project.Scripts.InteractScripts;
 using _Project.Scripts.InteractScripts.CarInteractScripts;
-using _Project.Scripts.InteractScripts.ItemInteractionForCarRepairScripts;
-using _Project.Scripts.InteractScripts.ItemsInteractionForSurvivalScripts;
 using _Project.Scripts.InventoryScripts;
 using _Project.Scripts.MissionsScripts;
 using _Project.Scripts.PlayerScripts;
@@ -19,6 +17,14 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
 {
     public class OdinSerializerControllerSaveAndLoad : MonoBehaviour
     {
+        public const string parentNameFirst = "--DINAMIC_OBJECTS--";
+        public const string parentNameSecond = "Fairheaven_LT80 (Car)";
+
+        public const string childName = "Player";
+
+
+        public const string CountFileKey = "count_file";
+
         readonly string filePath = "C:/Users/Impossible/AppData/LocalLow/Noise Wind/NewForgive/_Autosave.log";
 
         [Header("Position and Rotation Car")]
@@ -38,10 +44,6 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
         [SerializeField] TeleportCar teleportCar;
         [SerializeField] CheckCompleteTasksNotepad checkCompleteTasksNotepad;
         [SerializeField] CommonInteractionItems[] commonEnabledInteractionItems; // array enabled items
-
-        [SerializeField] ItemShopInteraction[] itemShopInteraction;
-        [SerializeField] ItemRepairCarInteract[] itemRepairCarInteract;
-
         [SerializeField] ShowMissionsManager showMissionsManager;
         [SerializeField] SellerInteract sellerInteract;
 
@@ -49,10 +51,29 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
         [SerializeField] GameObject[] missions;
         [SerializeField] GameObject windowMissions;
 
+
+        /*public GameObject[] itemInteraction
+        {
+            get { return this.saveDataPlayer.itemInteract; }
+            set { this.saveDataPlayer.itemInteract = value; }
+        }*/
+
+
+        /*public GameObject[] toggleIsOnInNotepad
+        {
+            get { return this.saveDataPlayer.toggleIsOnInNotepad; }
+            set { this.saveDataPlayer.toggleIsOnInNotepad = value; }
+        }*/
+
         private void Awake()
         {
             if (File.Exists(filePath) && SceneManager.GetActiveScene().name == "GameScene") 
                 LoadData();
+        }
+
+        private void Start()
+        {
+            //Debug.Log(Application.persistentDataPath);
         }
 
         public void SaveData(SaveDataPlayer saveDataPlayer)
@@ -66,6 +87,8 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
                     byte[] bytes = SerializationUtility.SerializeValue(saveDataPlayer, DataFormat.JSON);
 
                     fileStream.Write(bytes);
+
+                    Debug.Log("Saved Data for Autosave");
                 }
             }
 
@@ -92,6 +115,8 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
                     SaveDataPlayer saveDataPlayer = SerializationUtility.DeserializeValue<SaveDataPlayer>(bytes, DataFormat.JSON);
 
                     CommonLoadData(saveDataPlayer);
+
+                    Debug.Log("Load Data from Autosave");
                 }
             }
 
@@ -109,11 +134,15 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
 
         private void CommonLoadData(SaveDataPlayer saveDataPlayer)
         {
+            settingsInitialAnimation.isParking = saveDataPlayer.isSettingsParking;
+
+            //settingsInitialAnimation.carAnimator.enabled = saveDataPlayer.isAnimatorCar;
+
             settingsInitialAnimation.isFirstLaunchGame = saveDataPlayer.isFirtsLaunchGame;
             drivingPlayer.isInCar = saveDataPlayer.isInCar;
             settingsInitialAnimation.isEnoughPlayInitialAnimation = saveDataPlayer.isEnoughPlayInitialAnimation;
 
-            drivingPlayer.isParentDinamicObjects = saveDataPlayer.isParentDinamicObjects;
+            //LoadParent(saveDataPlayer);
 
             this.transform.localPosition = saveDataPlayer.playerPosition;
             this.transform.localRotation = saveDataPlayer.playerRotation;
@@ -122,10 +151,14 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
             CounterAddItemsController.countAddRepairCarItems = saveDataPlayer.countAddRepairCarItems;
 
             dialogueWithSaler.hasBoughtItemsInShop = saveDataPlayer.hasBoughtItemsInShop;
+            Debug.Log("hasBoughtItemsInShop: " + dialogueWithSaler.hasBoughtItemsInShop);
 
             checkCompleteTasksNotepad.completeMissionItemsForSurvival = saveDataPlayer.completeMissionItemsForSurvival;
+            Debug.Log("completeMissionItemsForSurvival: " + checkCompleteTasksNotepad.completeMissionItemsForSurvival);
 
-            if (dialogueWithSaler.hasBoughtItemsInShop && checkCompleteTasksNotepad.completeMissionItemsForSurvival)
+            //dialogueWithSaler.isChangeLayerSeller = saveDataPlayer.isChangeLayerSeller;
+
+            if (dialogueWithSaler.hasBoughtItemsInShop == true && checkCompleteTasksNotepad.completeMissionItemsForSurvival == true)
             {
                 foreach (CommonInteractionItems interactionItems in commonEnabledInteractionItems)
                     interactionItems.gameObject.SetActive(false);
@@ -133,11 +166,11 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
 
             sellerInteract.dialogueCountStart = saveDataPlayer.dialogueNumberCount;
 
-            LoadLocation(saveDataPlayer);
+            teleportCar.isSecondLocation = saveDataPlayer.isSecondLocation;
 
-            settingsInitialAnimation.isParking = saveDataPlayer.isSettingsParking;
+            //Debug.Log($"Position: {this.transform.position}\nRotation: {this.transform.rotation}");
 
-            if (settingsInitialAnimation.isParking)
+            if (settingsInitialAnimation.isParking == true)
             {
                 settingsInitialAnimation.positionCarAfterParking = saveDataPlayer.carPosition;
                 settingsInitialAnimation.rotationCarAfterParking = saveDataPlayer.carRotation;
@@ -151,6 +184,10 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
             else
                 carAnimation.carAnimator.SetBool("isParkingEndSecondLocation", true);
 
+            Debug.Log($"isParkingEndFirstLocation: {saveDataPlayer.isParkingEndFirstLocation}\n" +
+                $"isParkingEndSecondLocation: {saveDataPlayer.isParkingEndSecondLocation}");
+
+            // idk working it or not
             carTransform.position = saveDataPlayer.carPosition;
             carTransform.rotation = saveDataPlayer.carRotation;
 
@@ -161,22 +198,27 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
 
             LoadMission(saveDataPlayer);
 
-            foreach(var itemsSurvival in itemShopInteraction)
-                itemsSurvival.toggleInNotepadForItemMission.isOn = saveDataPlayer.isOnItemsForSurvival;
+            //this.itemInteraction = this.saveDataPlayer.itemInteract;
 
-            foreach(var itemsRepair in itemRepairCarInteract)
-                itemsRepair.toggleInNotepadItemRepairCarMission.isOn = saveDataPlayer.isOnItemsForCarRepair;
-
+            //this.toggleIsOnInNotepad = this.saveDataPlayer.toggleIsOnInNotepad;
         }
 
         private void CommonSaveData(SaveDataPlayer saveDataPlayer) 
         {
             settingsInitialAnimation.OffInitialAnimation();
 
+            saveDataPlayer.isSettingsParking = settingsInitialAnimation.isParking;
+
+            // for positionCarAfterParking and rotationCarAfterParking
+            //saveDataPlayer.isAnimatorCar = settingsInitialAnimation.carAnimator.enabled;
+
             saveDataPlayer.playerPosition = this.transform.localPosition;
             saveDataPlayer.playerRotation = this.transform.localRotation;
 
-            // save count items and boughts items for missions
+            // for player(child object) set under Empty Object(parent) 
+            //if (drivingPlayer.isParentDinamicObjects == true)
+            //  SaveParent(drivingPlayer.isParentDinamicObjects, saveDataPlayer);
+
             saveDataPlayer.countAddSurvivalItems = CounterAddItemsController.countAddSurvivalItems;
             saveDataPlayer.countAddRepairCarItems = CounterAddItemsController.countAddRepairCarItems;
 
@@ -184,14 +226,23 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
 
             saveDataPlayer.completeMissionItemsForSurvival = checkCompleteTasksNotepad.completeMissionItemsForSurvival;
 
-            // save dialogue id
             saveDataPlayer.dialogueNumberCount = sellerInteract.dialogueCountStart;
 
-            // save location current
+            //saveDataPlayer.isChangeLayerSeller = dialogueWithSaler.isChangeLayerSeller;
+
             saveDataPlayer.isSecondLocation = teleportCar.isSecondLocation;
 
-            saveDataPlayer.isSettingsParking = settingsInitialAnimation.isParking;
+            // !!! впринципе можно не сохранять, то что игрок находится под машиной как дочерний объект, т.к это только все ломает,
+            // лучше автоматически сохранять покупки (в первой локе) и сохранять выход из машины (во второй локе)
+            // надо проверять в какой локе находится игрок !!!
 
+            // for player(child object) set under Car(parent)
+            //if (interactionDoorCar.isParentCar == false)
+              //  SaveParent(interactionDoorCar.isParentCar, saveDataPlayer);
+
+            //Debug.Log($"Position: {saveDataPlayer.playerPosition}\nRotation: {saveDataPlayer.playerRotation}");
+
+            // after parking
             if (settingsInitialAnimation.isParking == true)
             {
                 saveDataPlayer.carPosition = settingsInitialAnimation.positionCarAfterParking;
@@ -201,6 +252,10 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
             saveDataPlayer.isParkingEndFirstLocation = carAnimation.isParkingEndFirstLocation;
             saveDataPlayer.isParkingEndSecondLocation = carAnimation.isParkingEndSecondLocation;
 
+            Debug.Log($"isParkingEndFirstLocation: {saveDataPlayer.isParkingEndFirstLocation}\n" +
+                $"isParkingEndSecondLocation: {saveDataPlayer.isParkingEndSecondLocation}");
+
+            // idk working it or not
             saveDataPlayer.carPosition = carTransform.position;
             saveDataPlayer.carRotation = carTransform.rotation;
 
@@ -208,8 +263,6 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
             saveDataPlayer.isFirtsLaunchGame = settingsInitialAnimation.isFirstLaunchGame;
             saveDataPlayer.isInCar = drivingPlayer.isInCar;
             saveDataPlayer.isEnoughPlayInitialAnimation = settingsInitialAnimation.isEnoughPlayInitialAnimation;
-
-            saveDataPlayer.isParentDinamicObjects = drivingPlayer.isParentDinamicObjects;
 
             // need save current animation clip for player
             for (int i = 1; i < rigBuilder.layers.Count; i++)
@@ -219,77 +272,47 @@ namespace _Project.Scripts.OdinSerializerSavesAndLoads
 
             SaveMission(saveDataPlayer);
 
-            foreach (var itemsSurvival in itemShopInteraction)
-                saveDataPlayer.isOnItemsForSurvival = itemsSurvival.toggleInNotepadForItemMission.isOn;
+            //this.saveDataPlayer.itemInteract = this.itemInteraction;
 
-            foreach (var itemsRepair in itemRepairCarInteract)
-                saveDataPlayer.isOnItemsForCarRepair = itemsRepair.toggleInNotepadItemRepairCarMission.isOn;
-
+            //this.saveDataPlayer.toggleIsOnInNotepad = this.toggleIsOnInNotepad;
         }
 
-        private void LoadLocation(SaveDataPlayer saveDataPlayer) 
+        /// <summary>
+        /// true = "DrivingPlayer" and false = "InteractionDoorCar"
+        /// </summary>
+        /*private void SaveParent(bool parent, SaveDataPlayer saveDataPlayer) 
         {
-            teleportCar.isSecondLocation = saveDataPlayer.isSecondLocation;
+            Transform target = parent ? drivingPlayer.parentObject : interactionDoorCar.carParentObject;
 
-            if (teleportCar.isSecondLocation)
-            {
-                teleportCar.firstLocation.SetActive(false);
-                teleportCar.secondLocation.SetActive(true);
-            }
+            this.transform.SetParent(target);
 
-            else
-            {
-                teleportCar.firstLocation.SetActive(true);
-                teleportCar.secondLocation.SetActive(false);
-            }
+            saveDataPlayer.childId = childName;
+
+            saveDataPlayer.parentId = parent ? parentNameFirst : parentNameSecond;
+
+            Debug.Log(target);
         }
 
-        private void SaveMission(SaveDataPlayer saveDataPlayer)
+        /// <summary>
+        /// true = "DrivingPlayer" and false = "InteractionDoorCar"
+        /// </summary>
+        private void LoadParent(SaveDataPlayer saveDataPlayer) 
         {
-            saveDataPlayer.indexCurrentMission = showMissionsManager.indexCurrentMission;
+            Transform targetParent = saveDataPlayer.parentId == parentNameFirst ? drivingPlayer.parentObject : interactionDoorCar.carParentObject;
 
-            saveDataPlayer.isFindSuitableLocation = showMissionsManager.isFindSuitableLocation;
-            saveDataPlayer.isNeedCarCheck = showMissionsManager.isNeedCarCheck;
-            saveDataPlayer.isFindItemsForCarRepair = showMissionsManager.isFindItemsForCarRepair;
-        }
+            this.transform.SetParent(targetParent);
+
+            Debug.Log(targetParent);
+        }*/
+
+        private void SaveMission(SaveDataPlayer saveDataPlayer) => saveDataPlayer.indexCurrentMission = showMissionsManager.indexCurrentMission;
+
         private void LoadMission(SaveDataPlayer saveDataPlayer) 
         {
             windowMissions.SetActive(true);
             showMissionsManager.indexCurrentMission = saveDataPlayer.indexCurrentMission;
 
-            showMissionsManager.isFindSuitableLocation = saveDataPlayer.isFindSuitableLocation;
-            showMissionsManager.isNeedCarCheck = saveDataPlayer.isNeedCarCheck;
-            showMissionsManager.isFindItemsForCarRepair = saveDataPlayer.isFindItemsForCarRepair;
-
             missions[showMissionsManager.indexCurrentMission].SetActive(true);
-
-            if(showMissionsManager.isFindSuitableLocation)
-                showMissionsManager.markerSuitableLocationOnCompass.SetActive(true);
-            else
-                showMissionsManager.markerSuitableLocationOnCompass.SetActive(false);
-
-            if (showMissionsManager.isNeedCarCheck)
-                showMissionsManager.markerCarOnCompass.SetActive(true);
-            else
-                showMissionsManager.markerCarOnCompass.SetActive(false);
-
-            if (showMissionsManager.isFindItemsForCarRepair)
-            {
-                foreach (var items in showMissionsManager.markersItemsForRepairCar)
-                    items.SetActive(true);
-
-                showMissionsManager.itemsForSurvivalInNight.SetActive(false);
-                showMissionsManager.itemsForCarRepair.SetActive(true);
-            }
-
-            else 
-            {
-                foreach (var items in showMissionsManager.markersItemsForRepairCar)
-                    items.SetActive(false);
-
-                showMissionsManager.itemsForSurvivalInNight.SetActive(true);
-                showMissionsManager.itemsForCarRepair.SetActive(false);
-            }
         }
     }
 
@@ -313,18 +336,18 @@ public class SaveDataPlayer
     public bool isSettingsParking;
     public bool isParkingEndFirstLocation, isParkingEndSecondLocation;
 
+    //public bool isAnimatorCar;
 
     public bool isLayersRigBuilderPlayer;
 
     public bool isEnoughPlayInitialAnimation;
 
     public bool isInCar;
-    public bool isParentDinamicObjects;
 
-    // Location
+    public bool hasBoughtItemsInShop;
+
     public bool isSecondLocation;
 
-    // Missions int
     public bool completeMissionItemsForSurvival;
 
     public int countAddSurvivalItems;
@@ -332,17 +355,10 @@ public class SaveDataPlayer
 
     public int indexCurrentMission;
 
-    // Missions bool
-    public bool isNeedCarCheck = false;
-    public bool isFindSuitableLocation = false;
-    public bool isFindItemsForCarRepair = false;
-
-    // Notepad Toggles
-    public bool isOnItemsForSurvival;
-    public bool isOnItemsForCarRepair;
-
-    // Dialogue
     public int dialogueNumberCount;
 
-    public bool hasBoughtItemsInShop;
+    //public bool isChangeLayerSeller;
+
+    //public GameObject[] itemInteract;
+    //public GameObject[] toggleIsOnInNotepad;
 }

@@ -390,7 +390,6 @@ MonoBehaviour:
       FSR2InjectionPoint: 0
       fsrOverrideSharpness: 0
       fsrSharpness: 0.92
-      upscalerOptions: []
       maxPercentage: 100
       minPercentage: 100
       dynResType: 1
@@ -523,9 +522,9 @@ MonoBehaviour:
       - 0.666
       - 0.5
     gpuResidentDrawerSettings:
-      mode: 1
+      mode: 0
       smallMeshScreenPercentage: 0
-      enableOcclusionCullingInCameras: 1
+      enableOcclusionCullingInCameras: 0
       useDepthPrepassForOccluders: 1
       shadowSmallMeshScreenPercentages: {x: 0, y: 0, z: 0, w: 0}
     m_ObsoleteLightLayerName0: 
